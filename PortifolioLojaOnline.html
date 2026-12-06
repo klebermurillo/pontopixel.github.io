@@ -3,24 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PrimeStore</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <title>Nexo Market — escolhas para o dia a dia</title>
 
   <style>
-    /*  Variáveis */
     :root {
-      --accent:     #1d4ed8;
-      --accent-lt:  #3b82f6;
-      --accent-glow:#93c5fd;
-      --green:      #16a34a;
-      --green-lt:   #22c55e;
-      --dark:       #0f172a;
-      --mid:        #1e293b;
-      --surface:    #f8fafc;
+      --accent:     #b85f3e;
+      --accent-lt:  #d98661;
+      --accent-glow:#f1c1a8;
+      --green:      #365d4d;
+      --green-lt:   #95b9a2;
+      --dark:       #172b28;
+      --mid:        #243b35;
+      --surface:    #f7f5f0;
       --card:       #ffffff;
-      --border:     #e2e8f0;
-      --text:       #1e293b;
-      --muted:      #64748b;
+      --border:     #e7e2d9;
+      --text:       #26332f;
+      --muted:      #78817c;
     }
 
     /*  Base */
@@ -29,7 +27,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       background: var(--surface);
       color: var(--text);
       overflow-x: hidden;
@@ -49,7 +47,7 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 24px rgba(29,78,216,.06);
+      box-shadow: 0 1px 24px rgba(23,43,40,.06);
     }
 
     .header-inner {
@@ -80,12 +78,12 @@
       justify-content: center;
       color: #fff;
       font-size: 1.3rem;
-      box-shadow: 0 4px 14px rgba(29,78,216,.35);
+      box-shadow: 0 4px 14px rgba(184,95,62,.25);
       flex-shrink: 0;
     }
 
     .logo-name {
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--dark);
@@ -110,7 +108,7 @@
       color: var(--muted);
     }
 
-    .header-contact i { color: var(--accent); }
+    .header-contact span { color: var(--accent); font-weight: 700; }
 
     .btn-primary {
       display: inline-flex;
@@ -120,20 +118,20 @@
       color: #fff;
       padding: .55rem 1.2rem;
       border-radius: 10px;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: .8rem;
       font-weight: 600;
       letter-spacing: .02em;
       text-decoration: none;
       transition: background .2s, transform .15s, box-shadow .2s;
-      box-shadow: 0 2px 12px rgba(29,78,216,.25);
+      box-shadow: 0 2px 12px rgba(184,95,62,.22);
       white-space: nowrap;
     }
 
     .btn-primary:hover {
-      background: #1e40af;
+      background: #98472f;
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(29,78,216,.35);
+      box-shadow: 0 6px 20px rgba(184,95,62,.3);
     }
 
 
@@ -151,11 +149,9 @@
       content: '';
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(59,130,246,.10) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,.10) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+      background-image: radial-gradient(rgba(241,193,168,.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 20%, transparent 100%);
     }
 
     /* Blue glow blob */
@@ -167,7 +163,7 @@
       transform: translateX(-50%);
       width: 600px;
       height: 400px;
-      background: radial-gradient(ellipse, rgba(59,130,246,.22) 0%, transparent 70%);
+      background: radial-gradient(ellipse, rgba(184,95,62,.28) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -182,11 +178,11 @@
       display: inline-flex;
       align-items: center;
       gap: .4rem;
-      background: rgba(59,130,246,.18);
-      border: 1px solid rgba(59,130,246,.35);
+      background: rgba(184,95,62,.18);
+      border: 1px solid rgba(241,193,168,.3);
       color: var(--accent-glow);
       font-size: .72rem;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       letter-spacing: .08em;
       text-transform: uppercase;
       padding: .3rem .85rem;
@@ -195,7 +191,7 @@
     }
 
     .hero h1 {
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: clamp(2rem, 5vw, 3.4rem);
       font-weight: 800;
       color: #fff;
@@ -232,7 +228,7 @@
       gap: .5rem;
       padding: .75rem 1.6rem;
       border-radius: 12px;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: .84rem;
       font-weight: 700;
       text-decoration: none;
@@ -242,13 +238,13 @@
     .btn-hero-main {
       background: var(--accent);
       color: #fff;
-      box-shadow: 0 4px 20px rgba(29,78,216,.4);
+      box-shadow: 0 4px 20px rgba(184,95,62,.3);
     }
 
     .btn-hero-main:hover {
-      background: #1e40af;
+      background: #98472f;
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(29,78,216,.5);
+      box-shadow: 0 8px 28px rgba(184,95,62,.35);
     }
 
     .btn-hero-wa {
@@ -277,7 +273,7 @@
 
     .stat-num {
       display: block;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: 1.6rem;
       font-weight: 800;
       color: #fff;
@@ -344,7 +340,7 @@
 
     .section-eyebrow {
       font-size: .72rem;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       letter-spacing: .12em;
       text-transform: uppercase;
       color: var(--accent);
@@ -352,7 +348,7 @@
     }
 
     .section-title {
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: 800;
       color: var(--dark);
@@ -376,13 +372,6 @@
       display: flex;
       flex-direction: column;
       transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
-      opacity: 0;
-      transform: translateY(28px);
-    }
-
-    .product-card.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .product-card:hover {
@@ -399,23 +388,36 @@
       overflow: hidden;
     }
 
-    /* Each card gets its own gradient background */
-    .card-image.blue   { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); }
-    .card-image.violet { background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); }
-    .card-image.green  { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); }
-    .card-image.amber  { background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%); }
+    .card-image.blue   { background: linear-gradient(135deg, #ead9c9, #f5e9db); }
+    .card-image.violet { background: linear-gradient(135deg, #d8ded5, #e8ebe1); }
+    .card-image.green  { background: linear-gradient(135deg, #d5e0d7, #e6ece2); }
+    .card-image.amber  { background: linear-gradient(135deg, #eadfc7, #f5ecd9); }
 
-    .card-image .prod-icon {
-      font-size: 4rem;
-      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+    .product-object {
+      position: relative;
+      display: grid;
+      width: 72px;
+      height: 100px;
+      place-items: center;
+      border: 1px solid rgba(23,43,40,.16);
+      background: linear-gradient(145deg, #fffaf2, #c8d1c5);
+      box-shadow: 12px 14px 22px rgba(23,43,40,.17);
+      color: #365d4d;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: transform .25s;
     }
-
-    .card-image.blue   .prod-icon { color: #3b82f6; }
-    .card-image.violet .prod-icon { color: #8b5cf6; }
-    .card-image.green  .prod-icon { color: #22c55e; }
-    .card-image.amber  .prod-icon { color: #f59e0b; }
-
-    .product-card:hover .prod-icon { transform: scale(1.18) rotate(-4deg); }
+    .product-card:hover .product-object { transform: translateY(-5px) rotate(-3deg); }
+    .product-object.bottle { border-radius: 17px 17px 13px 13px; }
+    .product-object.bottle::before { position: absolute; top: -12px; width: 27px; height: 14px; border-radius: 5px 5px 0 0; background: #365d4d; content: ""; }
+    .product-object.shirt { width: 105px; height: 86px; clip-path: polygon(20% 0, 38% 8%, 62% 8%, 80% 0, 100% 24%, 82% 43%, 72% 34%, 72% 100%, 28% 100%, 28% 34%, 18% 43%, 0 24%); background: linear-gradient(145deg,#fff,#d5ded2); }
+    .product-object.headphones { width: 88px; height: 68px; border: 9px solid #365d4d; border-bottom: 0; border-radius: 50px 50px 0 0; background: transparent; box-shadow: none; }
+    .product-object.headphones::before, .product-object.headphones::after { position: absolute; bottom: -8px; width: 17px; height: 29px; border-radius: 7px; background: #b85f3e; content: ""; }
+    .product-object.headphones::before { left: -12px; }
+    .product-object.headphones::after { right: -12px; }
+    .product-object.shoe { width: 116px; height: 52px; margin-top: 40px; border-radius: 65% 35% 22% 30%; background: linear-gradient(145deg,#fff,#d7c8ac); }
+    .product-object.shoe::after { position: absolute; right: 0; bottom: -6px; left: 0; height: 9px; border-radius: 0 0 12px 12px; background: #365d4d; content: ""; }
 
     /* Badge */
     .card-badge {
@@ -423,7 +425,7 @@
       top: .75rem;
       left: .75rem;
       font-size: .65rem;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-weight: 700;
       letter-spacing: .05em;
       text-transform: uppercase;
@@ -431,9 +433,7 @@
       border-radius: 99px;
     }
 
-    .badge-new  { background: #dbeafe; color: #1d4ed8; }
-    .badge-hot  { background: #fee2e2; color: #dc2626; }
-    .badge-sale { background: #dcfce7; color: #16a34a; }
+    .badge-category { background: rgba(255,255,255,.82); color: var(--dark); }
 
     .card-body {
       padding: 1.25rem 1.4rem 1.4rem;
@@ -443,7 +443,7 @@
     }
 
     .card-name {
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: .95rem;
       font-weight: 700;
       color: var(--dark);
@@ -458,17 +458,6 @@
       flex: 1;
       margin-bottom: 1rem;
     }
-
-    /* Stars */
-    .card-stars {
-      display: flex;
-      align-items: center;
-      gap: .3rem;
-      margin-bottom: .85rem;
-    }
-
-    .stars { color: #f59e0b; font-size: .72rem; letter-spacing: .04em; }
-    .star-count { font-size: .7rem; color: var(--muted); }
 
     .card-footer {
       display: flex;
@@ -490,7 +479,7 @@
     }
 
     .price-current {
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--accent);
@@ -504,7 +493,7 @@
       color: #fff;
       padding: .55rem 1rem;
       border-radius: 10px;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: .78rem;
       font-weight: 700;
       text-decoration: none;
@@ -533,7 +522,7 @@
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(rgba(59,130,246,.08) 1px, transparent 1px);
+        radial-gradient(rgba(241,193,168,.10) 1px, transparent 1px);
       background-size: 28px 28px;
     }
 
@@ -545,7 +534,7 @@
     }
 
     .cta-strip h2 {
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: clamp(1.6rem, 3.5vw, 2.4rem);
       font-weight: 800;
       color: #fff;
@@ -568,7 +557,7 @@
       color: #fff;
       padding: .9rem 2rem;
       border-radius: 14px;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: .95rem;
       font-weight: 700;
       text-decoration: none;
@@ -600,7 +589,7 @@
     }
 
     .footer-col h4 {
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       font-size: .82rem;
       font-weight: 700;
       color: #fff;
@@ -620,7 +609,7 @@
       color: #fff;
       font-size: 1.1rem;
       margin-bottom: .8rem;
-      box-shadow: 0 4px 14px rgba(29,78,216,.4);
+      box-shadow: 0 4px 14px rgba(184,95,62,.25);
     }
 
     .footer-col p { line-height: 1.65; }
@@ -635,28 +624,6 @@
       transition: color .2s;
     }
     .footer-links a:hover { color: var(--accent-glow); }
-    .footer-links i { width: 1rem; font-size: .85rem; color: var(--accent-lt); }
-
-    .social-row { display: flex; gap: .65rem; margin-top: .5rem; }
-
-    .social-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.09);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #94a3b8;
-      font-size: .95rem;
-      text-decoration: none;
-      transition: background .2s, color .2s, transform .2s;
-    }
-    .social-btn:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
-    .social-btn.ig:hover  { background: linear-gradient(135deg,#f43f5e,#a855f7); }
-    .social-btn.wa:hover  { background: #16a34a; }
-
     .footer-bottom {
       max-width: 1200px;
       margin: 0 auto;
@@ -687,7 +654,7 @@
       background: var(--dark);
       color: #fff;
       font-size: .72rem;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-family: inherit;
       padding: .35rem .85rem;
       border-radius: 8px;
       white-space: nowrap;
@@ -715,6 +682,21 @@
     }
 
     .wa-float-btn:hover { transform: scale(1.12); background: #15803d; }
+
+    .back-to-home {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      z-index: 999;
+      padding: .65rem 1rem;
+      border-radius: 99px;
+      background: var(--dark);
+      color: #fff;
+      font-size: .8rem;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(23,43,40,.25);
+    }
+    .back-to-home:hover { background: var(--accent); }
 
     /* Pulse ring */
     .wa-float-btn::after {
@@ -746,13 +728,6 @@
       .product-grid { grid-template-columns: 1fr; }
     }
 
-    /* Scroll animation */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .5s ease, transform .5s ease;
-    }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
@@ -760,21 +735,21 @@
   <!--  HEADER -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#" class="logo-wrap">
-        <div class="logo-icon"><i class="fas fa-store"></i></div>
+      <a href="index.html" class="logo-wrap" aria-label="Voltar ao site Pontopixel">
+        <div class="logo-icon" aria-hidden="true">N</div>
         <div class="logo-name">
-          PrimeStore
-          <span>Loja Oficial</span>
+          Nexo Market
+          <span>Seleção para o dia a dia</span>
         </div>
       </a>
 
       <div class="header-contact">
-        <i class="fas fa-phone-alt"></i>
+        <span aria-hidden="true">TEL</span>
         (19) 99283-6369
       </div>
 
       <a href="#products" class="btn-primary">
-        <i class="fas fa-bag-shopping"></i> Ver Produtos
+        Ver produtos <span aria-hidden="true">→</span>
       </a>
     </div>
   </header>
@@ -784,38 +759,38 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-badge">
-        <i class="fas fa-bolt"></i> Promoções toda semana
+        Loja conceito · catálogo demonstrativo
       </div>
-      <h1>Os melhores produtos,<br><em>na palma da sua mão</em></h1>
+      <h1>Um pouco de tudo,<br><em>escolhido com cuidado.</em></h1>
       <p>
-        Qualidade, preço justo e atendimento direto pelo WhatsApp.<br>
-        Compre com confiança na PrimeStore.
+        Utilidades, estilo e tecnologia para deixar a rotina mais prática.<br>
+        Escolha seu próximo achado e consulte pelo WhatsApp.
       </p>
       <div class="hero-cta-group">
         <a href="#products" class="btn-hero btn-hero-main">
-          <i class="fas fa-arrow-down"></i> Ver Produtos
+          Explorar a seleção <span aria-hidden="true">↓</span>
         </a>
         <a href="https://wa.me/5519992836369" class="btn-hero btn-hero-wa">
-          <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+          Falar com a loja
         </a>
       </div>
 
       <div class="hero-stats">
         <div class="stat-item">
-          <span class="stat-num">500+</span>
-          <span class="stat-label">Clientes</span>
+          <span class="stat-num">Casa</span>
+          <span class="stat-label">utilidades</span>
         </div>
         <div class="stat-item">
-          <span class="stat-num">4.9★</span>
-          <span class="stat-label">Avaliação</span>
+          <span class="stat-num">Estilo</span>
+          <span class="stat-label">essenciais</span>
         </div>
         <div class="stat-item">
-          <span class="stat-num">48h</span>
-          <span class="stat-label">Entrega</span>
+          <span class="stat-num">Tech</span>
+          <span class="stat-label">para conectar</span>
         </div>
         <div class="stat-item">
-          <span class="stat-num">100%</span>
-          <span class="stat-label">Garantia</span>
+          <span class="stat-num">Movimento</span>
+          <span class="stat-label">para acompanhar</span>
         </div>
       </div>
     </div>
@@ -825,132 +800,112 @@
   <!-- FEATURES STRIP -->
   <div class="features-strip">
     <div class="features-inner">
-      <div class="feature-item"><i class="fas fa-truck-fast"></i> Entrega Rápida</div>
-      <div class="feature-item"><i class="fas fa-shield-halved"></i> Compra Segura</div>
-      <div class="feature-item"><i class="fab fa-whatsapp"></i> Atendimento Direto</div>
-      <div class="feature-item"><i class="fas fa-rotate-left"></i> Troca Garantida</div>
+      <div class="feature-item"><span aria-hidden="true">01</span> Seleção variada</div>
+      <div class="feature-item"><span aria-hidden="true">02</span> Pedido pelo WhatsApp</div>
+      <div class="feature-item"><span aria-hidden="true">03</span> Atendimento humano</div>
+      <div class="feature-item"><span aria-hidden="true">04</span> Entrega a combinar</div>
     </div>
   </div>
 
 
   <!-- PRODUCTS -->
   <section id="products" class="products-section">
-    <div class="section-header fade-up">
+    <div class="section-header">
       <div>
-        <p class="section-eyebrow">Catálogo</p>
-        <h2 class="section-title">Nossos Produtos</h2>
+        <p class="section-eyebrow">Nexo seleciona</p>
+        <h2 class="section-title">Achados para a sua rotina</h2>
       </div>
       <a href="https://wa.me/5519992836369?text=Oi! Quero ver o catálogo completo"
          class="btn-primary">
-        <i class="fab fa-whatsapp"></i> Ver Mais
+        Pedir o catálogo <span aria-hidden="true">→</span>
       </a>
     </div>
 
     <div class="product-grid">
 
-      <!-- Produto 1 -->
-      <div class="product-card">
+      <article class="product-card">
         <div class="card-image blue">
-          <span class="card-badge badge-new">Novo</span>
-          <i class="fas fa-box-open prod-icon"></i>
+          <span class="card-badge badge-category">Casa</span>
+          <span class="product-object bottle" aria-hidden="true">NEXO</span>
         </div>
         <div class="card-body">
-          <h3 class="card-name">Produto 1</h3>
-          <p class="card-desc">Descrição breve do produto e suas principais características.</p>
-          <div class="card-stars">
-            <span class="stars">★★★★★</span>
-            <span class="star-count">(42)</span>
-          </div>
+          <h3 class="card-name">Garrafa térmica Duo</h3>
+          <p class="card-desc">Uma companheira prática para manter sua bebida por perto em casa ou no caminho.</p>
           <div class="card-footer">
             <div class="card-price">
               <span class="price-old">R$ 119,90</span>
               <span class="price-current">R$ 99,90</span>
             </div>
-            <a href="https://wa.me/5519992836369?text=Olá! Tenho interesse no Produto 1"
+            <a href="https://wa.me/5519992836369?text=Tenho%20interesse%20na%20Garrafa%20t%C3%A9rmica%20Duo"
                class="btn-whatsapp">
-              <i class="fab fa-whatsapp"></i> Comprar
+              Consultar
             </a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Produto 2 -->
-      <div class="product-card">
+      <article class="product-card">
         <div class="card-image violet">
-          <span class="card-badge badge-hot">Hot</span>
-          <i class="fas fa-tshirt prod-icon"></i>
+          <span class="card-badge badge-category">Estilo</span>
+          <span class="product-object shirt" aria-hidden="true">NEXO</span>
         </div>
         <div class="card-body">
-          <h3 class="card-name">Produto 2</h3>
-          <p class="card-desc">Descrição breve do produto e suas principais características.</p>
-          <div class="card-stars">
-            <span class="stars">★★★★★</span>
-            <span class="star-count">(87)</span>
-          </div>
+          <h3 class="card-name">Camiseta Essencial</h3>
+          <p class="card-desc">Visual limpo e versátil, fácil de combinar em diferentes momentos do dia.</p>
           <div class="card-footer">
             <div class="card-price">
               <span class="price-old">R$ 159,90</span>
               <span class="price-current">R$ 129,90</span>
             </div>
-            <a href="https://wa.me/5519992836369?text=Olá! Tenho interesse no Produto 2"
+            <a href="https://wa.me/5519992836369?text=Tenho%20interesse%20na%20Camiseta%20Essencial"
                class="btn-whatsapp">
-              <i class="fab fa-whatsapp"></i> Comprar
+              Consultar
             </a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Produto 3 -->
-      <div class="product-card">
+      <article class="product-card">
         <div class="card-image green">
-          <span class="card-badge badge-sale">-20%</span>
-          <i class="fas fa-headphones prod-icon"></i>
+          <span class="card-badge badge-category">Tech</span>
+          <span class="product-object headphones" aria-hidden="true"></span>
         </div>
         <div class="card-body">
-          <h3 class="card-name">Produto 3</h3>
-          <p class="card-desc">Descrição breve do produto e suas principais características.</p>
-          <div class="card-stars">
-            <span class="stars">★★★★☆</span>
-            <span class="star-count">(31)</span>
-          </div>
+          <h3 class="card-name">Fone sem fio Pulse</h3>
+          <p class="card-desc">Som para acompanhar sua rotina, com estojo compacto para levar na bolsa.</p>
           <div class="card-footer">
             <div class="card-price">
               <span class="price-old">R$ 249,90</span>
               <span class="price-current">R$ 199,90</span>
             </div>
-            <a href="https://wa.me/5519992836369?text=Olá! Tenho interesse no Produto 3"
+            <a href="https://wa.me/5519992836369?text=Tenho%20interesse%20no%20Fone%20sem%20fio%20Pulse"
                class="btn-whatsapp">
-              <i class="fab fa-whatsapp"></i> Comprar
+              Consultar
             </a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Produto 4 -->
-      <div class="product-card">
+      <article class="product-card">
         <div class="card-image amber">
-          <span class="card-badge badge-new">Novo</span>
-          <i class="fas fa-shoe-prints prod-icon"></i>
+          <span class="card-badge badge-category">Movimento</span>
+          <span class="product-object shoe" aria-hidden="true">NEXO</span>
         </div>
         <div class="card-body">
-          <h3 class="card-name">Produto 4</h3>
-          <p class="card-desc">Descrição breve do produto e suas principais características.</p>
-          <div class="card-stars">
-            <span class="stars">★★★★★</span>
-            <span class="star-count">(55)</span>
-          </div>
+          <h3 class="card-name">Tênis urbano Move</h3>
+          <p class="card-desc">Um modelo casual para completar combinações confortáveis no dia a dia.</p>
           <div class="card-footer">
             <div class="card-price">
               <span class="price-old">R$ 189,90</span>
               <span class="price-current">R$ 159,90</span>
             </div>
-            <a href="https://wa.me/5519992836369?text=Olá! Tenho interesse no Produto 4"
+            <a href="https://wa.me/5519992836369?text=Tenho%20interesse%20no%20T%C3%AAnis%20urbano%20Move"
                class="btn-whatsapp">
-              <i class="fab fa-whatsapp"></i> Comprar
+              Consultar
             </a>
           </div>
         </div>
-      </div>
+      </article>
 
     </div>
   </section>
@@ -958,14 +913,12 @@
 
   <!-- CTA STRIP-->
   <section class="cta-strip">
-    <div class="cta-inner fade-up">
-      <h2>Ficou com dúvida?<br>Fala comigo direto!</h2>
-      <p>Atendo pelo WhatsApp com rapidez e simpatia.<br>
-         Pode mandar mensagem que eu respondo na hora.</p>
-      <a href="https://wa.me/5519992836369?text=Oi Mano Allan! Quero saber mais sobre os produtos"
+    <div class="cta-inner">
+      <h2>Quer ajuda para escolher?</h2>
+      <p>Conte o que está procurando e consulte disponibilidade, tamanhos e opções de entrega pelo WhatsApp.</p>
+      <a href="https://wa.me/5519992836369?text=Ol%C3%A1%2C%20quero%20ajuda%20para%20escolher%20um%20produto"
          class="btn-wa-big">
-        <i class="fab fa-whatsapp" style="font-size:1.2rem"></i>
-        Chamar no WhatsApp
+        Conversar com a Nexo
       </a>
     </div>
   </section>
@@ -975,9 +928,9 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-col">
-        <div class="footer-brand-icon"><i class="fas fa-store"></i></div>
-        <h4>PrimeStore</h4>
-        <p>Produtos de qualidade com preço justo. Atendimento humano e direto.</p>
+        <div class="footer-brand-icon" aria-hidden="true">N</div>
+        <h4>Nexo Market</h4>
+        <p>Uma seleção demonstrativa de itens para casa, estilo, tecnologia e movimento.</p>
       </div>
 
       <div class="footer-col">
@@ -985,72 +938,38 @@
         <ul class="footer-links">
           <li>
             <a href="tel:19992836369">
-              <i class="fas fa-phone-alt"></i> (19) 99283-6369
+              <span aria-hidden="true">TEL</span> (19) 99283-6369
             </a>
           </li>
           <li>
             <a href="https://wa.me/5519992836369">
-              <i class="fab fa-whatsapp"></i> WhatsApp
-            </a>
-          </li>
-          <li>
-            <a href="mailto:contato@sualoja.com">
-              <i class="fas fa-envelope"></i> contato@sualoja.com
+              WhatsApp · atendimento da loja
             </a>
           </li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Redes Sociais</h4>
-        <p style="margin-bottom:.85rem">Me segue lá e fica por dentro das promoções!</p>
-        <div class="social-row">
-          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" class="social-btn ig"><i class="fab fa-instagram"></i></a>
-          <a href="https://wa.me/5519992836369" class="social-btn wa"><i class="fab fa-whatsapp"></i></a>
-        </div>
+        <h4>Como funciona</h4>
+        <p>Os produtos e valores são ilustrativos. Consulte disponibilidade, pagamento e entrega pelo WhatsApp.</p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2025 PrimeStore. Todos os direitos reservados.</span>
-      <span>Feito com <i class="fas fa-heart" style="color:#ef4444;font-size:.7rem"></i> pra você</span>
+      <span>Nexo Market · projeto demonstrativo</span>
+      <span>Vitrine com pedidos pelo WhatsApp</span>
     </div>
   </footer>
 
 
   <!-- FLOATING WHATSAPP -->
   <div class="wa-float">
-    <span class="wa-float-tooltip">Fala comigo!</span>
+    <span class="wa-float-tooltip">Fale com a loja</span>
     <a href="https://wa.me/5519992836369" class="wa-float-btn">
-      <i class="fab fa-whatsapp"></i>
+      <span aria-label="WhatsApp">WA</span>
     </a>
   </div>
 
-  <script>
-    // Intersection observer para animações de entrada
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (!entry.isIntersecting) return;
-        const delay = entry.target.dataset.delay || 0;
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, Number(delay));
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.1 });
-
-    // Cards com stagger
-    document.querySelectorAll('.product-card').forEach((el, i) => {
-      el.dataset.delay = i * 90;
-      observer.observe(el);
-    });
-
-    // Fade-up genérico
-    document.querySelectorAll('.fade-up').forEach(el => {
-      observer.observe(el);
-    });
-  </script>
-    <a href="index.html" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#0f2b6e;color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)"><i class="fas fa-arrow-left"></i> Voltar ao Pontopixel</a>
+    <a href="index.html" class="back-to-home">← Voltar ao Pontopixel</a>
 </body>
 </html>
