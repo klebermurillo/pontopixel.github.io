@@ -10,7 +10,7 @@
     <meta name="keywords" content="criação de sites Indaiatuba, desenvolvimento web Campinas, sites profissionais interior SP, freelancer web Indaiatuba, loja virtual Campinas, landing page SP">
     <meta name="author" content="Pontopixel - Murilo Quitzau">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://www.pontopixel.com.br/">
+    <link rel="canonical" href="https://pontopixel.github.io/">
 
     <!--  SEO GEOGRÁFICO  -->
     <meta name="geo.region" content="BR-SP">
@@ -20,10 +20,10 @@
 
     <!--  OPEN GRAPH (WhatsApp/Facebook preview)  -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.pontopixel.com.br/">
+    <meta property="og:url" content="https://pontopixel.github.io/">
     <meta property="og:title" content="Pontopixel | Criação de Sites em Indaiatuba e Campinas">
     <meta property="og:description" content="Sites profissionais que impulsionam seu negócio. Atendemos Indaiatuba, Campinas e todo o Brasil.">
-    <meta property="og:image" content="https://www.pontopixel.com.br/og-image.jpg">
+    <meta property="og:image" content="https://pontopixel.github.io/imagens/PP.png">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Pontopixel">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pontopixel | Criação de Sites em Indaiatuba e Campinas">
     <meta name="twitter:description" content="Sites profissionais que impulsionam seu negócio. Atendemos Indaiatuba, Campinas e todo o Brasil.">
-    <meta name="twitter:image" content="https://www.pontopixel.com.br/og-image.jpg">
+    <meta name="twitter:image" content="https://pontopixel.github.io/imagens/PP.png">
 
     <!--  SCHEMA.ORG (Google Rich Results)  -->
     <script type="application/ld+json">
@@ -40,10 +40,10 @@
       "@type": "LocalBusiness",
       "name": "Pontopixel",
       "description": "Desenvolvimento de sites profissionais personalizados para empresas e empreendedores. Sites institucionais, lojas virtuais e landing pages com SEO otimizado.",
-      "url": "https://www.pontopixel.com.br",
+      "url": "https://pontopixel.github.io",
       "telephone": "+55-19-97112-2221",
       "email": "quitzau.murillo@gmail.com",
-      "image": "https://www.pontopixel.com.br/og-image.jpg",
+      "image": "https://pontopixel.github.io/imagens/PP.png",
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
@@ -101,8 +101,6 @@
     }
     </script>
 
-    <!--  SITEMAP hint  -->
-    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
     <!--  PERFORMANCE  -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -431,6 +429,8 @@
             gap: 1.5rem;
         }
 
+        a.portfolio-card { display: block; text-decoration: none; color: inherit; }
+
         .portfolio-card {
             background: white;
             border-radius: 16px;
@@ -755,7 +755,7 @@
                 <a href="#services">Serviços</a>
                 <a href="#portfolio">Portfólio</a>
                 <a href="#about">Sobre</a>
-                <a href="#contact" class="nav-cta">Orçamento</a>
+                <a href="Orcamento.html" class="nav-cta">Orçamento</a>
             </nav>
             <button id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
                 <i class="fas fa-bars"></i>
@@ -765,7 +765,7 @@
             <a href="#services">Serviços</a>
             <a href="#portfolio">Portfólio</a>
             <a href="#about">Sobre</a>
-            <a href="#contact">Orçamento</a>
+            <a href="Orcamento.html">Orçamento</a>
         </div>
     </header>
 
@@ -857,36 +857,30 @@
             </div>
 
             <div class="portfolio-grid">
-                <article class="portfolio-card">
-                    <img src="https://cdn.pixabay.com/photo/2015/05/31/13/45/tablet-791953_1280.jpg"
-                         alt="Site institucional para clínica médica em Campinas" loading="lazy">
+                <a class="portfolio-card" href="PortifolioCasamento.html">
+                    <img src="imagens/Noiva.jpg"
+                         alt="Site de casamento com lista de presentes e contagem regressiva" loading="lazy">
                     <div class="portfolio-info">
-                        <h3>Site Institucional</h3>
-                        <p>Site moderno para clínica médica com agendamento online.</p>
+                        <h3>Site de Casamento</h3>
+                        <p>Site completo com contagem regressiva, lista de presentes e confirmação de presença.</p>
                     </div>
-                </article>
-                <article class="portfolio-card">
-                    <img src="https://cdn.pixabay.com/photo/2017/07/31/11/21/people-2557396_1280.jpg"
-                         alt="Loja virtual para marca de moda fitness" loading="lazy">
+                </a>
+                <a class="portfolio-card" href="PortifolioLojaOnline.html">
+                    <img src="https://cdn.pixabay.com/photo/2018/05/18/15/30/web-design-3411373_1280.jpg"
+                         alt="Loja virtual com catálogo de produtos e pedidos pelo WhatsApp" loading="lazy">
                     <div class="portfolio-info">
                         <h3>Loja Virtual</h3>
-                        <p>E-commerce completo para marca de moda fitness.</p>
+                        <p>E-commerce com catálogo de produtos, carrinho e pedidos pelo WhatsApp.</p>
                     </div>
-                </article>
-                <article class="portfolio-card">
-                    <img src="https://cdn.pixabay.com/photo/2018/05/18/15/30/web-design-3411373_1280.jpg"
-                         alt="Landing page de alta conversão para curso online" loading="lazy">
+                </a>
+                <a class="portfolio-card" href="PortifolioCRM.html">
+                    <img src="https://cdn.pixabay.com/photo/2015/05/31/13/45/tablet-791953_1280.jpg"
+                         alt="Dashboard CRM com gráficos e gestão de clientes" loading="lazy">
                     <div class="portfolio-info">
-                        <h3>Landing Page</h3>
-                        <p>Página de conversão para curso online com alta taxa de resultado.</p>
+                        <h3>Dashboard CRM</h3>
+                        <p>Painel administrativo com gráficos, gestão de clientes e relatórios.</p>
                     </div>
-                </article>
-            </div>
-
-            <div class="portfolio-footer">
-                <button class="btn-outline" aria-label="Ver mais projetos do portfólio">
-                    Ver mais projetos <i class="fas fa-arrow-right"></i>
-                </button>
+                </a>
             </div>
         </div>
     </section>
