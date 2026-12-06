@@ -3,661 +3,335 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ImobiCRM - Gestão Imobiliária</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#183c36">
+    <title>ImobiCRM — Gestão imobiliária</title>
     <style>
+        :root {
+            color-scheme: light;
+            --ink: #202b28;
+            --muted: #78827e;
+            --line: #e7eae6;
+            --paper: #f5f6f2;
+            --white: #fff;
+            --green: #183c36;
+            --green-soft: #e8f0eb;
+            --orange: #d9865b;
+            --orange-soft: #fbefe8;
+            --shadow: 0 10px 30px rgba(32, 43, 40, .045);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
+        .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
         .sidebar {
-            transition: all 0.3s ease;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 28px 18px 20px;
+            background: var(--green);
+            color: #fff;
         }
-        .sidebar.collapsed {
-            width: 70px;
+        .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 36px; }
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 12px;
+            color: #f3b18b;
+            font-size: 19px;
+            font-weight: 750;
         }
-        .sidebar.collapsed .sidebar-text {
-            display: none;
+        .brand strong { display: block; font-size: 17px; letter-spacing: -.4px; }
+        .brand-accent { color: #e7ad89; }
+        .brand small { color: #aec2b8; font-size: 11px; }
+        .nav-label { margin: 0 10px 10px; color: #91aaa0; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+        .nav { display: grid; gap: 5px; }
+        .nav a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; color: #c7d5cf; font-size: 13px; transition: .2s; }
+        .nav a:hover, .nav a[aria-current="page"] { background: rgba(255,255,255,.11); color: #fff; }
+        .nav-icon { display: grid; width: 22px; place-items: center; color: #e7ad89; font-size: 15px; }
+        .sidebar-bottom { margin-top: auto; }
+        .agent { display: flex; align-items: center; gap: 11px; padding: 16px 10px; border-top: 1px solid rgba(255,255,255,.13); }
+        .avatar {
+            display: grid;
+            flex: 0 0 auto;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 50%;
+            background: #e5b28e;
+            color: #403328;
+            font-size: 12px;
+            font-weight: 750;
         }
-        .sidebar.collapsed .logo-text {
-            display: none;
+        .agent strong { display: block; font-size: 12px; }
+        .agent small { color: #aec2b8; font-size: 11px; }
+        .back-link { display: block; padding: 12px 10px 0; border-top: 1px solid rgba(255,255,255,.13); color: #c7d5cf; font-size: 12px; }
+        .back-link:hover { color: #fff; }
+        .main { min-width: 0; padding: 0 38px 44px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; min-height: 76px; border-bottom: 1px solid var(--line); }
+        .crumb { color: var(--muted); font-size: 12px; }
+        .crumb b { color: var(--ink); font-weight: 600; }
+        .demo-tag { padding: 6px 10px; border: 1px solid #e8d8ca; border-radius: 99px; background: #fffaf5; color: #98613f; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+        .intro { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 32px 0 25px; }
+        .eyebrow { margin: 0 0 7px; color: var(--orange); font-size: 11px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 { margin-bottom: 4px; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -1.1px; }
+        .intro p:last-child { margin: 0; color: var(--muted); font-size: 13px; }
+        .date-note { color: var(--muted); font-size: 12px; white-space: nowrap; }
+        .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+        .stat, .panel { border: 1px solid var(--line); border-radius: 13px; background: var(--white); box-shadow: var(--shadow); }
+        .stat { min-height: 132px; padding: 18px; }
+        .stat-head { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
+        .stat-icon { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; background: var(--green-soft); color: var(--green); font-size: 13px; font-weight: 750; }
+        .stat:nth-child(2) .stat-icon { background: var(--orange-soft); color: #a85e39; }
+        .stat:nth-child(3) .stat-icon { background: #f1eef8; color: #70559b; }
+        .stat:nth-child(4) .stat-icon { background: #f7f0dc; color: #94772c; }
+        .stat-value { display: block; margin: 14px 0 3px; font-size: 25px; line-height: 1; letter-spacing: -.8px; }
+        .stat-note { color: var(--muted); font-size: 11px; }
+        .positive { color: #3c8062; font-weight: 650; }
+        .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .85fr); gap: 16px; margin-top: 16px; }
+        .panel { min-width: 0; padding: 20px; }
+        .panel-heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 15px; }
+        .panel-heading h2 { margin: 0; font-size: 14px; letter-spacing: -.2px; }
+        .panel-heading p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+        .period { color: var(--muted); font-size: 11px; }
+        .chart { width: 100%; height: auto; min-height: 190px; overflow: visible; }
+        .chart text { fill: #8c9691; font: 10px system-ui, sans-serif; }
+        .activity-list { display: grid; gap: 18px; }
+        .activity { display: grid; grid-template-columns: 32px 1fr; gap: 11px; align-items: start; }
+        .activity-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 750; }
+        .activity:nth-child(2) .activity-mark { background: var(--orange-soft); color: #a85e39; }
+        .activity:nth-child(3) .activity-mark { background: #f1eef8; color: #70559b; }
+        .activity strong { display: block; font-size: 12px; font-weight: 650; }
+        .activity p { margin: 2px 0; color: var(--muted); font-size: 11px; }
+        .activity time { color: #a0a8a4; font-size: 10px; }
+        .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 28px 0 12px; }
+        .section-head h2 { margin: 0; font-size: 17px; letter-spacing: -.4px; }
+        .section-head p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+        .text-link { color: var(--green); font-size: 11px; font-weight: 700; }
+        .properties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .property { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: var(--shadow); }
+        .property-art { position: relative; display: grid; height: 125px; overflow: hidden; place-items: center; background: linear-gradient(145deg, #dfe9e2, #f3e7d8); }
+        .property:nth-child(2) .property-art { background: linear-gradient(145deg, #e5e3db, #ead7c9); }
+        .property:nth-child(3) .property-art { background: linear-gradient(145deg, #dce5e4, #d9e3d2); }
+        .building { position: relative; width: 78px; height: 78px; margin-top: 25px; border: 5px solid #faf9f4; border-bottom: 0; background: #b98567; box-shadow: 14px 9px 0 #9c6d55; }
+        .building::before { position: absolute; inset: 9px 8px; content: ""; background: repeating-linear-gradient(90deg, transparent 0 12px, #f4e3c9 12px 17px), repeating-linear-gradient(0deg, transparent 0 14px, rgba(255,255,255,.65) 14px 19px); }
+        .property:nth-child(2) .building { width: 91px; height: 66px; margin-top: 36px; border: 5px solid #f8f6f0; border-bottom: 0; border-radius: 32px 32px 0 0; background: #8d9d8b; box-shadow: none; }
+        .property:nth-child(3) .building { width: 72px; height: 84px; margin-top: 19px; border-color: #f7f4ed; background: #9caa9c; box-shadow: 12px 7px 0 #829284; }
+        .property-chip { position: absolute; top: 11px; left: 11px; padding: 5px 8px; border-radius: 99px; background: rgba(255,255,255,.87); color: var(--green); font-size: 9px; font-weight: 750; }
+        .property-info { padding: 14px; }
+        .property-info h3 { margin: 0 0 3px; font-size: 13px; }
+        .property-info p { margin: 0; color: var(--muted); font-size: 11px; }
+        .property-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line); }
+        .price { color: var(--green); font-size: 14px; font-weight: 750; }
+        .ref { color: var(--muted); font-size: 10px; }
+        .lower-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; margin-top: 16px; }
+        .client-list { display: grid; }
+        .client { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+        .client:last-child { border-bottom: 0; padding-bottom: 0; }
+        .client .avatar { width: 34px; height: 34px; background: #e9eee8; color: var(--green); font-size: 10px; }
+        .client-name { flex: 1; min-width: 0; }
+        .client-name strong { display: block; font-size: 11px; }
+        .client-name small { color: var(--muted); font-size: 10px; }
+        .status { padding: 4px 7px; border-radius: 99px; background: var(--green-soft); color: #34664e; font-size: 9px; font-weight: 700; white-space: nowrap; }
+        .status.wait { background: #faf0dc; color: #886b28; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+        th { padding: 0 10px 10px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+        td { padding: 12px 10px; border-top: 1px solid var(--line); font-size: 11px; }
+        td:first-child { color: var(--muted); }
+        td strong { font-weight: 650; }
+        .mobile-nav { display: none; }
+        @media (max-width: 1050px) {
+            .app { grid-template-columns: 210px minmax(0, 1fr); }
+            .main { padding-right: 24px; padding-left: 24px; }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        .sidebar.collapsed .logo-icon {
-            display: block;
+        @media (max-width: 760px) {
+            .app { display: block; }
+            .sidebar { position: static; height: auto; padding: 14px 18px; }
+            .brand { padding: 0; }
+            .nav, .nav-label, .sidebar-bottom { display: none; }
+            .mobile-nav { display: flex; gap: 4px; overflow-x: auto; margin: 12px -4px -2px; padding: 0 4px 3px; }
+            .mobile-nav a { flex: 0 0 auto; padding: 8px 10px; border-radius: 8px; color: #c7d5cf; font-size: 11px; }
+            .mobile-nav a:hover { background: rgba(255,255,255,.11); color: #fff; }
+            .main { padding: 0 16px 32px; }
+            .topbar { min-height: 56px; }
+            .intro { align-items: start; flex-direction: column; gap: 8px; padding: 25px 0 18px; }
+            .date-note { display: none; }
+            .dashboard-grid, .lower-grid { grid-template-columns: 1fr; }
+            .properties { grid-template-columns: 1fr; }
+            .property { display: grid; grid-template-columns: 120px minmax(0, 1fr); }
+            .property-art { height: 100%; min-height: 130px; }
+            .building { transform: scale(.8); }
+            .section-head { margin-top: 22px; }
         }
-        .logo-icon {
-            display: none;
-        }
-        .content {
-            transition: all 0.3s ease;
-        }
-        .content.expanded {
-            margin-left: 70px;
-        }
-        .property-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        .chart-container {
-            height: 300px;
-        }
-        @media (max-width: 768px) {
-            .sidebar {
-                position: fixed;
-                z-index: 1000;
-                height: 100vh;
-                left: -250px;
-            }
-            .sidebar.open {
-                left: 0;
-            }
-            .content {
-                margin-left: 0 !important;
-            }
-            .mobile-menu-btn {
-                display: block;
-            }
+        @media (max-width: 390px) {
+            .stats { gap: 8px; }
+            .stat { min-height: 120px; padding: 13px; }
+            .stat-value { font-size: 22px; }
+            .demo-tag { font-size: 8px; }
         }
     </style>
 </head>
-<body class="bg-gray-100">
-    <div class="flex h-screen overflow-hidden">
-        <!-- Sidebar -->
-        <div class="sidebar bg-blue-800 text-white w-64 flex-shrink-0 flex flex-col">
-            <div class="p-4 flex items-center">
-                <div class="logo-icon">
-                    <i class="fas fa-home text-2xl"></i>
-                </div>
-                <div class="logo-text">
-                    <h1 class="text-xl font-bold">Imobi<span class="text-yellow-300">CRM</span></h1>
-                    <p class="text-xs text-blue-200">Gestão Imobiliária</p>
-                </div>
-            </div>
-            <button id="toggleSidebar" class="md:hidden absolute top-4 right-4 text-white">
-                <i class="fas fa-times text-xl"></i>
-            </button>
-            <nav class="flex-1 overflow-y-auto">
-                <div class="p-4">
-                    <div class="mb-6">
-                        <h3 class="text-xs uppercase text-blue-300 mb-2 sidebar-text">Menu Principal</h3>
-                        <ul>
-                            <li class="mb-1">
-                                <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700 active-nav">
-                                    <i class="fas fa-tachometer-alt mr-3"></i>
-                                    <span class="sidebar-text">Dashboard</span>
-                                </a>
-                            </li>
-                            <li class="mb-1">
-                                <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-                                    <i class="fas fa-users mr-3"></i>
-                                    <span class="sidebar-text">Clientes</span>
-                                </a>
-                            </li>
-                            <li class="mb-1">
-                                <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-                                    <i class="fas fa-home mr-3"></i>
-                                    <span class="sidebar-text">Imóveis</span>
-                                </a>
-                            </li>
-                            <li class="mb-1">
-                                <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-                                    <i class="fas fa-calendar-alt mr-3"></i>
-                                    <span class="sidebar-text">Visitas</span>
-                                </a>
-                            </li>
-                            <li class="mb-1">
-                                <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-                                    <i class="fas fa-file-contract mr-3"></i>
-                                    <span class="sidebar-text">Contratos</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mb-6">
-                        <h3 class="text-xs uppercase text-blue-300 mb-2 sidebar-text">Relatórios</h3>
-                        <ul>
-                            <li class="mb-1">
-                                <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-                                    <i class="fas fa-chart-line mr-3"></i>
-                                    <span class="sidebar-text">Vendas</span>
-                                </a>
-                            </li>
-                            <li class="mb-1">
-                                <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-                                    <i class="fas fa-chart-pie mr-3"></i>
-                                    <span class="sidebar-text">Performance</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-xs uppercase text-blue-300 mb-2 sidebar-text">Configurações</h3>
-                        <ul>
-                            <li class="mb-1">
-                                <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-                                    <i class="fas fa-cog mr-3"></i>
-                                    <span class="sidebar-text">Sistema</span>
-                                </a>
-                            </li>
-                            <li class="mb-1">
-                                <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-                                    <i class="fas fa-user-cog mr-3"></i>
-                                    <span class="sidebar-text">Perfil</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="#overview" aria-label="ImobiCRM, início">
+                <span class="brand-mark">i.</span>
+                <span><strong>imobi<span class="brand-accent">crm</span></strong><small>gestão imobiliária</small></span>
+            </a>
+            <p class="nav-label">Workspace</p>
+            <nav class="nav" aria-label="Navegação do painel">
+                <a href="#overview" aria-current="page"><span class="nav-icon">⌂</span>Visão geral</a>
+                <a href="#imoveis"><span class="nav-icon">▦</span>Imóveis</a>
+                <a href="#clientes"><span class="nav-icon">◎</span>Clientes</a>
+                <a href="#agenda"><span class="nav-icon">◷</span>Agenda</a>
+                <a href="#desempenho"><span class="nav-icon">↗</span>Desempenho</a>
             </nav>
-            <div class="p-4 border-t border-blue-700">
-                <div class="flex items-center">
-                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-10 h-10 rounded-full">
-                    <div class="ml-3 sidebar-text">
-                        <p class="text-sm font-medium">João Corretor</p>
-                        <p class="text-xs text-blue-200">admin@imobicrm.com</p>
-                    </div>
-                </div>
+            <div class="mobile-nav" aria-label="Navegação rápida">
+                <a href="#overview">Visão geral</a>
+                <a href="#imoveis">Imóveis</a>
+                <a href="#clientes">Clientes</a>
+                <a href="#agenda">Agenda</a>
+                <a href="#desempenho">Desempenho</a>
             </div>
-        </div>
-
-        <!-- Main Content -->
-        <div class="content flex-1 overflow-y-auto">
-            <!-- Mobile Menu Button -->
-            <button id="mobileMenuBtn" class="mobile-menu-btn fixed top-4 left-4 z-50 bg-blue-800 text-white p-2 rounded md:hidden">
-                <i class="fas fa-bars"></i>
-            </button>
-
-            <!-- Top Navigation -->
-            <header class="bg-white shadow-sm">
-                <div class="px-4 py-3 flex justify-between items-center">
-                    <h2 class="text-xl font-semibold text-gray-800">Dashboard</h2>
-                    <div class="flex items-center space-x-4">
-                        <div class="relative">
-                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                            <input type="text" placeholder="Pesquisar..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        </div>
-                        <div class="relative">
-                            <button class="text-gray-600 hover:text-gray-900">
-                                <i class="fas fa-bell text-xl"></i>
-                                <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
-                            </button>
-                        </div>
-                    </div>
+            <div class="sidebar-bottom">
+                <div class="agent">
+                    <span class="avatar" aria-hidden="true">JC</span>
+                    <span><strong>João Costa</strong><small>Corretor responsável</small></span>
                 </div>
+                <a class="back-link" href="index.html">← Voltar ao site Pontopixel</a>
+            </div>
+        </aside>
+
+        <main class="main" id="overview">
+            <div class="topbar">
+                <div class="crumb">Workspace <span aria-hidden="true">/</span> <b>Visão geral</b></div>
+                <span class="demo-tag">Painel demonstrativo</span>
+            </div>
+            <header class="intro">
+                <div>
+                    <p class="eyebrow">Quarta-feira · 18 de junho</p>
+                    <h1>Bom dia, João.</h1>
+                    <p>Acompanhe o ritmo da sua operação imobiliária.</p>
+                </div>
+                <span class="date-note">Unidade Indaiatuba · SP</span>
             </header>
 
-            <!-- Main Content Area -->
-            <main class="p-4">
-                <!-- Stats Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                    <div class="bg-white rounded-lg shadow p-6">
-                        <div class="flex items-center">
-                            <div class="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
-                                <i class="fas fa-users text-xl"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-500 text-sm">Clientes Ativos</p>
-                                <h3 class="text-2xl font-bold">124</h3>
-                                <p class="text-green-500 text-xs flex items-center">
-                                    <i class="fas fa-arrow-up mr-1"></i> 12% este mês
-                                </p>
-                            </div>
-                        </div>
+            <section class="stats" aria-label="Indicadores da operação">
+                <article class="stat">
+                    <div class="stat-head"><span>Carteira ativa</span><span class="stat-icon">IM</span></div>
+                    <strong class="stat-value">56</strong>
+                    <span class="stat-note"><span class="positive">+5</span> imóveis neste mês</span>
+                </article>
+                <article class="stat">
+                    <div class="stat-head"><span>Novos contatos</span><span class="stat-icon">CL</span></div>
+                    <strong class="stat-value">124</strong>
+                    <span class="stat-note"><span class="positive">+12%</span> em relação ao mês passado</span>
+                </article>
+                <article class="stat">
+                    <div class="stat-head"><span>Visitas agendadas</span><span class="stat-icon">AG</span></div>
+                    <strong class="stat-value">18</strong>
+                    <span class="stat-note">4 acontecem esta semana</span>
+                </article>
+                <article class="stat">
+                    <div class="stat-head"><span>VGV negociado</span><span class="stat-icon">R$</span></div>
+                    <strong class="stat-value">R$ 2,45 mi</strong>
+                    <span class="stat-note"><span class="positive">+18%</span> no trimestre</span>
+                </article>
+            </section>
+
+            <div class="dashboard-grid">
+                <section class="panel" id="desempenho" aria-labelledby="performance-title">
+                    <div class="panel-heading">
+                        <div><h2 id="performance-title">Desempenho comercial</h2><p>Negócios fechados por mês</p></div>
+                        <span class="period">Jan — Jun 2025</span>
                     </div>
-                    <div class="bg-white rounded-lg shadow p-6">
-                        <div class="flex items-center">
-                            <div class="p-3 rounded-full bg-green-100 text-green-600 mr-4">
-                                <i class="fas fa-home text-xl"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-500 text-sm">Imóveis Ativos</p>
-                                <h3 class="text-2xl font-bold">56</h3>
-                                <p class="text-green-500 text-xs flex items-center">
-                                    <i class="fas fa-arrow-up mr-1"></i> 5% este mês
-                                </p>
-                            </div>
-                        </div>
+                    <svg class="chart" viewBox="0 0 620 220" role="img" aria-label="Gráfico de negócios fechados: janeiro 4, fevereiro 6, março 5, abril 9, maio 7 e junho 11">
+                        <g stroke="#edf0ec" stroke-width="1">
+                            <path d="M45 25H605"/><path d="M45 65H605"/><path d="M45 105H605"/><path d="M45 145H605"/><path d="M45 185H605"/>
+                        </g>
+                        <g text-anchor="end">
+                            <text x="36" y="29">12</text><text x="36" y="69">9</text><text x="36" y="109">6</text><text x="36" y="149">3</text><text x="36" y="189">0</text>
+                        </g>
+                        <path d="M60 132 L165 105 L270 119 L375 65 L480 92 L585 38 L585 185 L60 185Z" fill="#e8f0eb"/>
+                        <path d="M60 132 L165 105 L270 119 L375 65 L480 92 L585 38" fill="none" stroke="#286354" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g fill="#fff" stroke="#286354" stroke-width="3">
+                            <circle cx="60" cy="132" r="5"/><circle cx="165" cy="105" r="5"/><circle cx="270" cy="119" r="5"/><circle cx="375" cy="65" r="5"/><circle cx="480" cy="92" r="5"/><circle cx="585" cy="38" r="5"/>
+                        </g>
+                        <g text-anchor="middle">
+                            <text x="60" y="210">Jan</text><text x="165" y="210">Fev</text><text x="270" y="210">Mar</text><text x="375" y="210">Abr</text><text x="480" y="210">Mai</text><text x="585" y="210">Jun</text>
+                        </g>
+                    </svg>
+                </section>
+                <section class="panel" aria-labelledby="activity-title">
+                    <div class="panel-heading"><div><h2 id="activity-title">Movimentações</h2><p>O que aconteceu recentemente</p></div></div>
+                    <div class="activity-list">
+                        <article class="activity"><span class="activity-mark">IM</span><div><strong>Novo imóvel na carteira</strong><p>Apartamento no Jardim Pau Preto</p><time>Hoje, 09:42</time></div></article>
+                        <article class="activity"><span class="activity-mark">✓</span><div><strong>Proposta recebida</strong><p>Casa no Residencial Terra Nobre</p><time>Ontem, 16:18</time></div></article>
+                        <article class="activity"><span class="activity-mark">AG</span><div><strong>Visita confirmada</strong><p>Marina Lopes · amanhã às 14h</p><time>Ontem, 11:06</time></div></article>
                     </div>
-                    <div class="bg-white rounded-lg shadow p-6">
-                        <div class="flex items-center">
-                            <div class="p-3 rounded-full bg-yellow-100 text-yellow-600 mr-4">
-                                <i class="fas fa-handshake text-xl"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-500 text-sm">Negócios Fechados</p>
-                                <h3 class="text-2xl font-bold">8</h3>
-                                <p class="text-red-500 text-xs flex items-center">
-                                    <i class="fas fa-arrow-down mr-1"></i> 2% este mês
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg shadow p-6">
-                        <div class="flex items-center">
-                            <div class="p-3 rounded-full bg-purple-100 text-purple-600 mr-4">
-                                <i class="fas fa-dollar-sign text-xl"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-500 text-sm">Faturamento</p>
-                                <h3 class="text-2xl font-bold">R$ 245,000</h3>
-                                <p class="text-green-500 text-xs flex items-center">
-                                    <i class="fas fa-arrow-up mr-1"></i> 18% este mês
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                </section>
+            </div>
+
+            <section id="imoveis" aria-labelledby="properties-title">
+                <div class="section-head">
+                    <div><h2 id="properties-title">Imóveis em destaque</h2><p>Oportunidades com maior procura</p></div>
+                    <span class="text-link">56 imóveis ativos</span>
                 </div>
-
-                <!-- Charts and Recent Activities -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                    <!-- Performance Chart -->
-                    <div class="bg-white rounded-lg shadow p-6 lg:col-span-2">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-semibold text-gray-800">Performance Mensal</h3>
-                            <div>
-                                <select class="border rounded px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                    <option>Últimos 6 meses</option>
-                                    <option>Este ano</option>
-                                    <option>Ano passado</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="chart-container">
-                            <canvas id="performanceChart"></canvas>
-                        </div>
-                    </div>
-
-                    <!-- Recent Activities -->
-                    <div class="bg-white rounded-lg shadow p-6">
-                        <h3 class="font-semibold text-gray-800 mb-4">Atividades Recentes</h3>
-                        <div class="space-y-4">
-                            <div class="flex items-start">
-                                <div class="p-2 rounded-full bg-blue-100 text-blue-600 mr-3">
-                                    <i class="fas fa-home"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium">Novo imóvel cadastrado</p>
-                                    <p class="text-xs text-gray-500">Apartamento em Copacabana</p>
-                                    <p class="text-xs text-gray-400">2 horas atrás</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <div class="p-2 rounded-full bg-green-100 text-green-600 mr-3">
-                                    <i class="fas fa-handshake"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium">Negócio fechado</p>
-                                    <p class="text-xs text-gray-500">Casa em Barra da Tijuca</p>
-                                    <p class="text-xs text-gray-400">Ontem, 15:30</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <div class="p-2 rounded-full bg-yellow-100 text-yellow-600 mr-3">
-                                    <i class="fas fa-calendar-alt"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium">Visita agendada</p>
-                                    <p class="text-xs text-gray-500">Cliente: Maria Silva</p>
-                                    <p class="text-xs text-gray-400">Ontem, 10:15</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <div class="p-2 rounded-full bg-purple-100 text-purple-600 mr-3">
-                                    <i class="fas fa-file-contract"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium">Contrato assinado</p>
-                                    <p class="text-xs text-gray-500">Aluguel comercial</p>
-                                    <p class="text-xs text-gray-400">15/06/2023</p>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="mt-4 text-blue-600 text-sm font-medium hover:text-blue-800">
-                            Ver todas as atividades <i class="fas fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
+                <div class="properties">
+                    <article class="property">
+                        <div class="property-art" aria-hidden="true"><span class="property-chip">VENDA</span><span class="building"></span></div>
+                        <div class="property-info"><h3>Apartamento · Jardim Pau Preto</h3><p>2 quartos · 1 vaga · 74 m²</p><div class="property-bottom"><span class="price">R$ 685.000</span><span class="ref">IM-1048</span></div></div>
+                    </article>
+                    <article class="property">
+                        <div class="property-art" aria-hidden="true"><span class="property-chip">VENDA</span><span class="building"></span></div>
+                        <div class="property-info"><h3>Casa · Terra Nobre</h3><p>3 quartos · 2 vagas · 182 m²</p><div class="property-bottom"><span class="price">R$ 1.180.000</span><span class="ref">IM-1032</span></div></div>
+                    </article>
+                    <article class="property">
+                        <div class="property-art" aria-hidden="true"><span class="property-chip">LOCAÇÃO</span><span class="building"></span></div>
+                        <div class="property-info"><h3>Sala comercial · Centro</h3><p>1 banheiro · 2 vagas · 96 m²</p><div class="property-bottom"><span class="price">R$ 3.200/mês</span><span class="ref">IM-0987</span></div></div>
+                    </article>
                 </div>
+            </section>
 
-                <!-- Properties and Clients -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Featured Properties -->
-                    <div class="bg-white rounded-lg shadow">
-                        <div class="p-6 border-b">
-                            <h3 class="font-semibold text-gray-800">Imóveis em Destaque</h3>
-                        </div>
-                        <div class="divide-y">
-                            <div class="property-card p-4 hover:bg-gray-50 transition duration-200 cursor-pointer">
-                                <div class="flex">
-                                    <div class="w-24 h-24 bg-gray-200 rounded-lg overflow-hidden flex-shrink-0">
-                                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Property" class="w-full h-full object-cover">
-                                    </div>
-                                    <div class="ml-4">
-                                        <h4 class="font-medium">Apartamento - Copacabana</h4>
-                                        <p class="text-sm text-gray-600">2 quartos, 70m²</p>
-                                        <div class="flex items-center mt-2">
-                                            <span class="text-yellow-400">
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star-half-alt"></i>
-                                            </span>
-                                            <span class="text-xs text-gray-500 ml-1">(12)</span>
-                                        </div>
-                                        <p class="text-lg font-bold text-blue-600 mt-1">R$ 850.000</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="property-card p-4 hover:bg-gray-50 transition duration-200 cursor-pointer">
-                                <div class="flex">
-                                    <div class="w-24 h-24 bg-gray-200 rounded-lg overflow-hidden flex-shrink-0">
-                                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Property" class="w-full h-full object-cover">
-                                    </div>
-                                    <div class="ml-4">
-                                        <h4 class="font-medium">Casa - Barra da Tijuca</h4>
-                                        <p class="text-sm text-gray-600">4 quartos, 220m²</p>
-                                        <div class="flex items-center mt-2">
-                                            <span class="text-yellow-400">
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="far fa-star"></i>
-                                            </span>
-                                            <span class="text-xs text-gray-500 ml-1">(8)</span>
-                                        </div>
-                                        <p class="text-lg font-bold text-blue-600 mt-1">R$ 1.250.000</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="property-card p-4 hover:bg-gray-50 transition duration-200 cursor-pointer">
-                                <div class="flex">
-                                    <div class="w-24 h-24 bg-gray-200 rounded-lg overflow-hidden flex-shrink-0">
-                                        <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Property" class="w-full h-full object-cover">
-                                    </div>
-                                    <div class="ml-4">
-                                        <h4 class="font-medium">Sala Comercial - Centro</h4>
-                                        <p class="text-sm text-gray-600">120m²</p>
-                                        <div class="flex items-center mt-2">
-                                            <span class="text-yellow-400">
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                            </span>
-                                            <span class="text-xs text-gray-500 ml-1">(15)</span>
-                                        </div>
-                                        <p class="text-lg font-bold text-blue-600 mt-1">R$ 2.300/mês</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-4 text-center">
-                            <button class="text-blue-600 font-medium hover:text-blue-800">
-                                Ver todos os imóveis <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
-                        </div>
+            <div class="lower-grid">
+                <section class="panel" id="clientes" aria-labelledby="clients-title">
+                    <div class="panel-heading"><div><h2 id="clients-title">Clientes em negociação</h2><p>Contatos que pedem acompanhamento</p></div></div>
+                    <div class="client-list">
+                        <article class="client"><span class="avatar" aria-hidden="true">ML</span><span class="client-name"><strong>Marina Lopes</strong><small>Apartamento · compra</small></span><span class="status">Visita marcada</span></article>
+                        <article class="client"><span class="avatar" aria-hidden="true">RA</span><span class="client-name"><strong>Rafael Andrade</strong><small>Casa · venda</small></span><span class="status wait">Proposta</span></article>
+                        <article class="client"><span class="avatar" aria-hidden="true">FC</span><span class="client-name"><strong>Fernanda Costa</strong><small>Sala comercial · locação</small></span><span class="status">Em contato</span></article>
                     </div>
-
-                    <!-- Recent Clients -->
-                    <div class="bg-white rounded-lg shadow">
-                        <div class="p-6 border-b">
-                            <h3 class="font-semibold text-gray-800">Clientes Recentes</h3>
-                        </div>
-                        <div class="divide-y">
-                            <div class="p-4 hover:bg-gray-50 transition duration-200 cursor-pointer">
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden flex-shrink-0">
-                                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="w-full h-full object-cover">
-                                    </div>
-                                    <div class="ml-4 flex-1">
-                                        <h4 class="font-medium">Ana Carolina</h4>
-                                        <p class="text-sm text-gray-600">Interesse: Apartamento 3 quartos</p>
-                                        <div class="flex items-center mt-1">
-                                            <span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded">Ativo</span>
-                                            <span class="text-xs text-gray-500 ml-2">Cadastrado em: 12/06/2023</span>
-                                        </div>
-                                    </div>
-                                    <button class="text-blue-600 hover:text-blue-800">
-                                        <i class="fas fa-ellipsis-v"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="p-4 hover:bg-gray-50 transition duration-200 cursor-pointer">
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden flex-shrink-0">
-                                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-full h-full object-cover">
-                                    </div>
-                                    <div class="ml-4 flex-1">
-                                        <h4 class="font-medium">Carlos Eduardo</h4>
-                                        <p class="text-sm text-gray-600">Interesse: Casa na praia</p>
-                                        <div class="flex items-center mt-1">
-                                            <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 rounded">Em negociação</span>
-                                            <span class="text-xs text-gray-500 ml-2">Cadastrado em: 05/06/2023</span>
-                                        </div>
-                                    </div>
-                                    <button class="text-blue-600 hover:text-blue-800">
-                                        <i class="fas fa-ellipsis-v"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="p-4 hover:bg-gray-50 transition duration-200 cursor-pointer">
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden flex-shrink-0">
-                                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client" class="w-full h-full object-cover">
-                                    </div>
-                                    <div class="ml-4 flex-1">
-                                        <h4 class="font-medium">Juliana Martins</h4>
-                                        <p class="text-sm text-gray-600">Interesse: Sala comercial</p>
-                                        <div class="flex items-center mt-1">
-                                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded">Contato inicial</span>
-                                            <span class="text-xs text-gray-500 ml-2">Cadastrado em: 01/06/2023</span>
-                                        </div>
-                                    </div>
-                                    <button class="text-blue-600 hover:text-blue-800">
-                                        <i class="fas fa-ellipsis-v"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="p-4 hover:bg-gray-50 transition duration-200 cursor-pointer">
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden flex-shrink-0">
-                                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Client" class="w-full h-full object-cover">
-                                    </div>
-                                    <div class="ml-4 flex-1">
-                                        <h4 class="font-medium">Roberto Almeida</h4>
-                                        <p class="text-sm text-gray-600">Interesse: Terreno residencial</p>
-                                        <div class="flex items-center mt-1">
-                                            <span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded">Ativo</span>
-                                            <span class="text-xs text-gray-500 ml-2">Cadastrado em: 28/05/2023</span>
-                                        </div>
-                                    </div>
-                                    <button class="text-blue-600 hover:text-blue-800">
-                                        <i class="fas fa-ellipsis-v"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-4 text-center">
-                            <button class="text-blue-600 font-medium hover:text-blue-800">
-                                Ver todos os clientes <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Upcoming Visits -->
-                <div class="mt-6 bg-white rounded-lg shadow">
-                    <div class="p-6 border-b">
-                        <h3 class="font-semibold text-gray-800">Visitas Agendadas</h3>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-gray-200">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data/Hora</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cliente</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Imóvel</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody class="bg-white divide-y divide-gray-200">
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm font-medium text-gray-900">15/06/2023</div>
-                                        <div class="text-sm text-gray-500">14:00 - 15:00</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="flex items-center">
-                                            <div class="flex-shrink-0 h-10 w-10">
-                                                <img class="h-10 w-10 rounded-full" src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
-                                            </div>
-                                            <div class="ml-4">
-                                                <div class="text-sm font-medium text-gray-900">Ana Carolina</div>
-                                                <div class="text-sm text-gray-500">(21) 98765-4321</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">Apartamento - Copacabana</div>
-                                        <div class="text-sm text-gray-500">Ref: APT-2023-056</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Confirmada</span>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                        <button class="text-blue-600 hover:text-blue-900 mr-3"><i class="fas fa-phone"></i></button>
-                                        <button class="text-blue-600 hover:text-blue-900 mr-3"><i class="fas fa-map-marker-alt"></i></button>
-                                        <button class="text-blue-600 hover:text-blue-900"><i class="fas fa-edit"></i></button>
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm font-medium text-gray-900">16/06/2023</div>
-                                        <div class="text-sm text-gray-500">10:00 - 11:00</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="flex items-center">
-                                            <div class="flex-shrink-0 h-10 w-10">
-                                                <img class="h-10 w-10 rounded-full" src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
-                                            </div>
-                                            <div class="ml-4">
-                                                <div class="text-sm font-medium text-gray-900">Carlos Eduardo</div>
-                                                <div class="text-sm text-gray-500">(21) 99876-5432</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">Casa - Barra da Tijuca</div>
-                                        <div class="text-sm text-gray-500">Ref: CASA-2023-012</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendente</span>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                        <button class="text-blue-600 hover:text-blue-900 mr-3"><i class="fas fa-phone"></i></button>
-                                        <button class="text-blue-600 hover:text-blue-900 mr-3"><i class="fas fa-map-marker-alt"></i></button>
-                                        <button class="text-blue-600 hover:text-blue-900"><i class="fas fa-edit"></i></button>
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm font-medium text-gray-900">17/06/2023</div>
-                                        <div class="text-sm text-gray-500">16:00 - 17:00</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="flex items-center">
-                                            <div class="flex-shrink-0 h-10 w-10">
-                                                <img class="h-10 w-10 rounded-full" src="https://randomuser.me/api/portraits/women/68.jpg" alt="">
-                                            </div>
-                                            <div class="ml-4">
-                                                <div class="text-sm font-medium text-gray-900">Juliana Martins</div>
-                                                <div class="text-sm text-gray-500">(21) 98765-1234</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">Sala Comercial - Centro</div>
-                                        <div class="text-sm text-gray-500">Ref: COM-2023-034</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Agendada</span>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                        <button class="text-blue-600 hover:text-blue-900 mr-3"><i class="fas fa-phone"></i></button>
-                                        <button class="text-blue-600 hover:text-blue-900 mr-3"><i class="fas fa-map-marker-alt"></i></button>
-                                        <button class="text-blue-600 hover:text-blue-900"><i class="fas fa-edit"></i></button>
-                                    </td>
-                                </tr>
+                </section>
+                <section class="panel" id="agenda" aria-labelledby="agenda-title">
+                    <div class="panel-heading"><div><h2 id="agenda-title">Próximas visitas</h2><p>Agenda da equipe</p></div><span class="period">Esta semana</span></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Quando</th><th>Cliente</th><th>Imóvel</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>19 jun · 14h</strong></td><td>Marina Lopes</td><td>Jardim Pau Preto</td><td><span class="status">Confirmada</span></td></tr>
+                                <tr><td><strong>20 jun · 10h</strong></td><td>Rafael Andrade</td><td>Terra Nobre</td><td><span class="status wait">A confirmar</span></td></tr>
+                                <tr><td><strong>21 jun · 16h</strong></td><td>Fernanda Costa</td><td>Sala comercial</td><td><span class="status">Confirmada</span></td></tr>
                             </tbody>
                         </table>
                     </div>
-                    <div class="p-4 text-center">
-                        <button class="text-blue-600 font-medium hover:text-blue-800">
-                            Ver todas as visitas <i class="fas fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-            </main>
-        </div>
+                </section>
+            </div>
+        </main>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        // Initialize sidebar toggle functionality
-        const toggleSidebar = document.getElementById('toggleSidebar');
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const sidebar = document.querySelector('.sidebar');
-        const content = document.querySelector('.content');
-
-        // Toggle sidebar on desktop
-        toggleSidebar.addEventListener('click', () => {
-            sidebar.classList.toggle('collapsed');
-            content.classList.toggle('expanded');
-        });
-
-        // Toggle sidebar on mobile
-        mobileMenuBtn.addEventListener('click', () => {
-            sidebar.classList.toggle('open');
-        });
-
-        // Initialize performance chart
-        const ctx = document.getElementById('performanceChart').getContext('2d');
-        const performanceChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
-                datasets: [{
-                    label: 'Vendas',
-                    data: [12, 19, 3, 5, 2, 3],
-                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
-                    borderColor: 'rgba(59, 130, 246, 1)',
-                    borderWidth: 2,
-                    tension: 0.4
-                }, {
-                    label: 'Aluguéis',
-                    data: [8, 15, 5, 9, 4, 7],
-                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
-                    borderColor: 'rgba(16, 185, 129, 1)',
-                    borderWidth: 2,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'top',
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true
-                    }
-                }
-            }
-        });
-    </script>
-    <a href="index.html" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#0f2b6e;color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)"><i class="fas fa-arrow-left"></i> Voltar ao Pontopixel</a>
 </body>
 </html>
