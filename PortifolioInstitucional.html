@@ -5,41 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vértice Contabilidade — modelo institucional</title>
   <style>
-    :root { color-scheme: light; --ink:#1d302b; --muted:#6d7b74; --paper:#f5f4ed; --white:#fffefa; --green:#29483b; --lime:#c8d58d; --line:#dfe3d8; }
+    :root { color-scheme: light; --ink:#26333b; --muted:#68747a; --paper:#f4f1e8; --white:#fffdf8; --green:#24424a; --lime:#c7a46a; --line:#ddd7cb; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.7 "Trebuchet MS",Arial,sans-serif; }
     a { color:inherit; }
     .wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
-    .demo { padding:8px 16px; background:#ececdf; color:#5f6758; text-align:center; font-size:.75rem; }
-    header { display:flex; align-items:center; justify-content:space-between; min-height:76px; }
-    .brand { display:flex; align-items:center; gap:10px; font-size:1.15rem; font-weight:800; letter-spacing:-.4px; text-decoration:none; }
-    .brand-mark { display:grid; width:36px; height:36px; place-items:center; border-radius:12px 12px 12px 3px; background:var(--green); color:var(--lime); }
+    .demo { padding:9px max(20px,calc((100% - 1120px)/2)); background:var(--green); color:var(--lime); text-align:right; font:700 .68rem "Trebuchet MS",Arial,sans-serif; letter-spacing:1.4px; }
+    header { display:flex; align-items:center; justify-content:space-between; min-height:82px; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:12px; font:1.3rem Georgia,serif; text-decoration:none; }
+    .brand-mark { display:grid; width:40px; height:40px; place-items:center; border-radius:50%; background:var(--lime); color:var(--green); font-weight:700; }
     .back { color:var(--muted); font-size:.85rem; text-decoration:none; }
-    .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:48px; padding:76px 0 90px; }
-    .eyebrow { color:#718252; font-size:.73rem; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; }
-    h1 { max-width:650px; margin:14px 0 18px; font-size:clamp(2.5rem,5vw,4.5rem); line-height:1.03; letter-spacing:-3px; }
+    .hero { display:grid; grid-template-columns:.95fr 1.05fr; align-items:center; gap:70px; padding:100px 0 112px; }
+    .eyebrow { color:#9a7744; font-size:.7rem; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; }
+    h1 { max-width:650px; margin:14px 0 18px; font:400 clamp(2.8rem,5.5vw,5rem)/1.04 Georgia,serif; letter-spacing:-2.5px; }
     .hero p { max-width:530px; color:var(--muted); font-size:1.08rem; }
-    .button { display:inline-flex; margin-top:16px; padding:13px 20px; border-radius:7px; background:var(--green); color:white; font-weight:700; text-decoration:none; }
-    .visual { min-height:370px; display:grid; place-items:center; overflow:hidden; border-radius:46% 46% 10px 10px; background:linear-gradient(145deg,#d9dfc2,#9eae89); }
-    .ledger { width:min(78%,330px); padding:25px; border-radius:14px; background:var(--white); box-shadow:0 24px 60px #253c2b2b; transform:rotate(3deg); }
-    .ledger small { color:#7f8968; font-size:.65rem; font-weight:800; letter-spacing:1px; }
-    .ledger h2 { margin:12px 0 20px; font-size:1.25rem; }
+    .button { display:inline-flex; margin-top:16px; padding:13px 20px; border-radius:2px; background:var(--green); color:white; font-weight:700; text-decoration:none; }
+    .visual { min-height:410px; display:grid; place-items:center; overflow:hidden; border-radius:4px; background:var(--green); }
+    .ledger { width:min(78%,350px); padding:30px; border-radius:2px; border-top:5px solid var(--lime); background:var(--white); box-shadow:0 24px 60px #172a302b; transform:rotate(-2deg); }
+    .ledger small { color:#9a7744; font-size:.65rem; font-weight:800; letter-spacing:1.3px; }
+    .ledger h2 { margin:12px 0 20px; font:1.4rem Georgia,serif; }
     .ledger-row { display:flex; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
     .ledger-row strong { color:var(--ink); }
     section { padding:72px 0; }
-    .services { background:var(--white); }
+    .services { background:#ebe7de; }
     .section-heading { max-width:660px; margin-bottom:30px; }
     h2 { margin:8px 0 12px; font-size:clamp(1.8rem,3vw,2.7rem); line-height:1.12; letter-spacing:-1.3px; }
     .section-heading p, .service p, .steps p { color:var(--muted); }
     .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-    .service { padding:23px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
-    .service b { color:#82925b; font-size:.75rem; }
-    .service h3 { margin:16px 0 7px; font-size:1.08rem; }
+    .service { padding:23px 16px; border:0; border-top:1px solid var(--lime); border-radius:0; background:transparent; }
+    .service b { color:#9a7744; font-size:.75rem; }
+    .service h3 { margin:16px 0 7px; font:1.25rem Georgia,serif; }
     .service p { margin:0; font-size:.9rem; }
-    .steps { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; }
+    .steps { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; border-top:1px solid var(--line); }
     .steps ol { margin:0; padding:0; list-style:none; counter-reset:step; }
     .steps li { padding:15px 0; border-bottom:1px solid var(--line); counter-increment:step; }
-    .steps li::before { content:"0" counter(step); margin-right:14px; color:#82925b; font-size:.75rem; font-weight:800; }
+    .steps li::before { content:"0" counter(step); margin-right:14px; color:#9a7744; font-size:.75rem; font-weight:800; }
     footer { padding:28px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.82rem; }
     @media (max-width:700px) {
       .hero,.steps { grid-template-columns:1fr; gap:28px; }
