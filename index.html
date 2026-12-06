@@ -102,8 +102,15 @@
     </script>
 
 
+    <script>
+        const savedTheme = localStorage.getItem('pontopixel-theme');
+        document.documentElement.dataset.theme = savedTheme ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+
     <style>
         :root {
+            color-scheme: light;
             --blue-deep: #0f2b6e;
             --blue-mid: #1a47b8;
             --blue-bright: #2563eb;
@@ -113,6 +120,20 @@
             --text-muted: #64748b;
             --surface: #f8fafc;
             --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --blue-deep: #08152f;
+            --blue-mid: #1b3257;
+            --blue-bright: #8ab4ff;
+            --blue-light: #1e3351;
+            --text-dark: #f1f5f9;
+            --text-muted: #a7b3c5;
+            --surface: #0b1220;
+            --white: #151f31;
+            --border: #2b3a51;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -179,6 +200,20 @@
         }
 
         .nav-cta:hover { background: #ea6b0a; }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font: inherit;
+            font-size: 1.15rem;
+            cursor: pointer;
+        }
+        .theme-toggle:hover { background: rgba(255,255,255,0.18); }
+        .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
         #menuBtn {
             display: none;
@@ -341,17 +376,17 @@
             min-height: 235px;
             padding: 34px 30px;
             background: linear-gradient(135deg, #f8fafc, #e8effb);
-            color: var(--text-dark);
+            color: #0f172a;
         }
-        .preview-kicker { color: var(--blue-bright); font-size: .68rem; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
+        .preview-kicker { color: #2563eb; font-size: .68rem; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
         .preview-screen strong { display: block; max-width: 270px; margin: 12px 0; font-size: 1.65rem; line-height: 1.1; }
-        .preview-screen p { max-width: 260px; margin-bottom: 18px; color: var(--text-muted); font-size: .78rem; }
+        .preview-screen p { max-width: 260px; margin-bottom: 18px; color: #64748b; font-size: .78rem; }
         .preview-action { display: inline-block; padding: 9px 13px; border-radius: 6px; background: var(--accent); color: white; font-size: .68rem; font-weight: 700; }
 
         /*  REGION BANNER (SEO Local)  */
         .region-bar {
             background: var(--blue-light);
-            border-bottom: 1px solid #bfdbfe;
+            border-bottom: 1px solid var(--border);
             padding: 10px 1.5rem;
             text-align: center;
             font-size: 0.85rem;
@@ -359,6 +394,7 @@
             font-weight: 500;
         }
 
+        :root[data-theme="dark"] .region-bar { color: var(--text-dark); }
         .region-bar span { margin: 0 12px; }
         .region-tag { color: var(--blue-bright); font-weight: 700; margin-right: 4px; }
 
@@ -393,7 +429,7 @@
         }
 
         /*  SERVICES  */
-        #services { background: white; }
+        #services { background: var(--white); }
 
         .services-header { text-align: center; margin-bottom: 3rem; }
         .services-header .section-sub { margin: 0 auto; }
@@ -405,11 +441,11 @@
         }
 
         .service-card {
-            border: 1.5px solid #e2e8f0;
+            border: 1.5px solid var(--border);
             border-radius: 16px;
             padding: 2rem;
             transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-            background: white;
+            background: var(--white);
         }
 
         .service-card:hover {
@@ -458,10 +494,10 @@
         a.portfolio-card { display: block; text-decoration: none; color: inherit; }
 
         .portfolio-card {
-            background: white;
+            background: var(--white);
             border-radius: 16px;
             overflow: hidden;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border);
             transition: transform 0.25s, box-shadow 0.25s;
         }
 
@@ -470,63 +506,11 @@
             box-shadow: 0 16px 40px rgba(0,0,0,0.1);
         }
 
-        .portfolio-card img,
-        .portfolio-thumb {
+        .portfolio-card img {
             width: 100%;
             height: 200px;
             display: block;
-        }
-
-        .portfolio-card img { object-fit: cover; }
-        .portfolio-thumb {
-            position: relative;
-            display: grid;
-            place-items: center;
-            overflow: hidden;
-            color: white;
-            font-size: 0.8rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-        .store-thumb { background: linear-gradient(135deg, #263d36, #7a9a7e); }
-        .store-thumb::before {
-            content: "NEXO MARKET";
-            display: grid;
-            width: 72%;
-            height: 68%;
-            place-items: start;
-            padding: 1rem;
-            border-radius: 12px;
-            background: linear-gradient(140deg, #f8f5ed 0 42%, #e9e1d1 42%);
-            box-shadow: 0 12px 28px rgba(0,0,0,.2);
-            color: #263d36;
-        }
-        .store-thumb::after {
-            position: absolute;
-            right: 22%;
-            bottom: 28%;
-            color: #b85f3e;
-            content: "□   □   □";
-            font-size: 1.4rem;
-        }
-        .crm-thumb { background: linear-gradient(135deg, #173b35, #42675a); }
-        .crm-thumb::before {
-            content: "IMOBICRM  /  PAINEL";
-            position: absolute;
-            top: 24%;
-            left: 15%;
-            color: #e5eee7;
-            font-size: .72rem;
-        }
-        .crm-thumb::after {
-            content: "";
-            position: absolute;
-            right: 15%;
-            bottom: 20%;
-            left: 15%;
-            height: 34%;
-            background: linear-gradient(to top, #e5a078 0 38%, transparent 38%) 0 100% / 12% 100% repeat-x;
-            border-bottom: 1px solid rgba(255,255,255,.55);
+            object-fit: cover;
         }
 
         .portfolio-info { padding: 1.25rem; }
@@ -534,7 +518,7 @@
         .portfolio-info p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; }
 
         /*  ABOUT  */
-        #about { background: white; }
+        #about { background: var(--white); }
 
         .about-inner {
             display: flex;
@@ -588,7 +572,7 @@
         .contact-box {
             max-width: 800px;
             margin: 0 auto;
-            background: white;
+            background: var(--white);
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 30px 80px rgba(0,0,0,0.3);
@@ -657,11 +641,12 @@
         .form-group textarea {
             width: 100%;
             padding: 10px 14px;
-            border: 1.5px solid #e2e8f0;
+            border: 1.5px solid var(--border);
             border-radius: 8px;
             font-family: inherit;
             font-size: 0.9rem;
             color: var(--text-dark);
+            background: var(--surface);
             transition: border-color 0.2s;
             outline: none;
         }
@@ -817,6 +802,7 @@
                 <a href="#about">Sobre</a>
                 <a href="Orcamento.html" class="nav-cta">Orçamento</a>
             </nav>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema" aria-pressed="false" title="Ativar modo escuro">☾</button>
             <button id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
                 Menu
             </button>
@@ -915,25 +901,67 @@
 
             <div class="portfolio-grid">
                 <a class="portfolio-card" href="PortifolioCasamento.html">
-                    <img src="imagens/Noiva.jpg"
-                         alt="Site de casamento com lista de presentes e contagem regressiva" loading="lazy">
+                    <img src="imagens/portfolio/casamento.jpg" alt="Captura do site de casamento de Aquila e Lucas"
+                         width="432" height="298" loading="lazy" decoding="async">
                     <div class="portfolio-info">
                         <h3>Site de Casamento</h3>
                         <p>Convite digital com história do casal, contagem regressiva, RSVP e lista de presentes.</p>
                     </div>
                 </a>
                 <a class="portfolio-card" href="PortifolioLojaOnline.html">
-                    <div class="portfolio-thumb store-thumb" role="img" aria-label="Prévia ilustrativa da loja virtual Nexo Market"></div>
+                    <img src="imagens/portfolio/loja.jpg" alt="Captura da loja virtual Nexo Market"
+                         width="432" height="298" loading="lazy" decoding="async">
                     <div class="portfolio-info">
                         <h3>Loja Nexo Market</h3>
                         <p>Vitrine responsiva de produtos com consultas e pedidos pelo WhatsApp.</p>
                     </div>
                 </a>
+                <a class="portfolio-card" href="https://klebermurillo.github.io/onopoke/" target="_blank" rel="noopener">
+                    <img src="imagens/portfolio/onopoke.jpg" alt="Captura do sistema de pedidos Ono Poke"
+                         width="432" height="298" loading="lazy" decoding="async">
+                    <div class="portfolio-info">
+                        <h3>Ono Poke — pedidos e gestão</h3>
+                        <p>Cardápio interativo, montagem de pedidos e painel de gestão para restaurante.</p>
+                    </div>
+                </a>
                 <a class="portfolio-card" href="PortifolioCRM.html">
-                    <div class="portfolio-thumb crm-thumb" role="img" aria-label="Prévia ilustrativa do painel ImobiCRM"></div>
+                    <img src="imagens/portfolio/crm.jpg" alt="Captura do painel ImobiCRM"
+                         width="432" height="298" loading="lazy" decoding="async">
                     <div class="portfolio-info">
                         <h3>ImobiCRM</h3>
                         <p>Painel demonstrativo para acompanhar imóveis, clientes, visitas e desempenho.</p>
+                    </div>
+                </a>
+                <a class="portfolio-card" href="PortifolioInstitucional.html">
+                    <img src="imagens/portfolio/institucional.jpg" alt="Captura do site institucional Vértice"
+                         width="432" height="298" loading="lazy" decoding="async">
+                    <div class="portfolio-info">
+                        <h3>Site institucional — Vértice</h3>
+                        <p>Serviços, diferenciais e contato organizados para um escritório contábil.</p>
+                    </div>
+                </a>
+                <a class="portfolio-card" href="https://klebermurillo.github.io/AnaDu-Confeitaria/" target="_blank" rel="noopener">
+                    <img src="imagens/portfolio/anadu.jpg" alt="Captura da landing page AnaDu Confeitaria"
+                         width="432" height="298" loading="lazy" decoding="async">
+                    <div class="portfolio-info">
+                        <h3>AnaDu Confeitaria — Giane</h3>
+                        <p>Landing page para apresentar a confeiteira, mostrar produções e direcionar pedidos.</p>
+                    </div>
+                </a>
+                <a class="portfolio-card" href="PortifolioPessoal.html">
+                    <img src="imagens/portfolio/pessoal.jpg" alt="Captura do portfólio pessoal de Lia Matos"
+                         width="432" height="298" loading="lazy" decoding="async">
+                    <div class="portfolio-info">
+                        <h3>Portfólio pessoal — Lia Matos</h3>
+                        <p>Seleção de projetos, processo criativo e apresentação profissional.</p>
+                    </div>
+                </a>
+                <a class="portfolio-card" href="PortifolioClinica.html">
+                    <img src="imagens/portfolio/clinica.jpg" alt="Captura do site da Clínica Horizonte"
+                         width="432" height="298" loading="lazy" decoding="async">
+                    <div class="portfolio-info">
+                        <h3>Clínica Horizonte</h3>
+                        <p>Modelo de site para apresentar especialidades, equipe e orientações de atendimento.</p>
                     </div>
                 </a>
             </div>
@@ -1112,6 +1140,21 @@
         mobileMenu.querySelectorAll('a').forEach(a => {
             a.addEventListener('click', closeMenu);
         });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const updateThemeToggle = () => {
+            const isDark = document.documentElement.dataset.theme === 'dark';
+            themeToggle.textContent = isDark ? '☀' : '☾';
+            themeToggle.setAttribute('aria-pressed', isDark);
+            themeToggle.title = isDark ? 'Ativar modo claro' : 'Ativar modo escuro';
+        };
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = theme;
+            localStorage.setItem('pontopixel-theme', theme);
+            updateThemeToggle();
+        });
+        updateThemeToggle();
 
         //  FORM → WHATSAPP 
         document.getElementById('contactForm').addEventListener('submit', function(e) {
