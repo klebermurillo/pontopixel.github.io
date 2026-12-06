@@ -3,11 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Simulador de Orçamento – Pontopixel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Verdana:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>Orçamento de site — Pontopixel</title>
 
   <style>
     :root {
@@ -30,7 +26,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       background: var(--surface);
       color: var(--text-dark);
       min-height: 100vh;
@@ -53,8 +49,8 @@
       color: white;
       text-decoration: none;
     }
-    .logo i { color: var(--accent); font-size: 1.3rem; }
-    .logo span { font-family: 'Verdana', sans-serif; font-size: 1.3rem; font-weight: 800; }
+    .logo-mark { color: var(--accent); font-size: 1.2rem; font-weight: 800; letter-spacing: -2px; }
+    .logo span { font-size: 1.3rem; font-weight: 800; }
 
     .header-tag {
       background: rgba(255,255,255,0.1);
@@ -74,7 +70,7 @@
       text-align: center;
     }
     .hero-bar h1 {
-      font-family: 'Verdana', sans-serif;
+      font-family: inherit;
       font-size: clamp(1.6rem, 4vw, 2.4rem);
       font-weight: 800;
       letter-spacing: -0.5px;
@@ -85,6 +81,7 @@
       color: rgba(255,255,255,0.8);
       font-size: 0.95rem;
     }
+    .hero-bar .estimate-note { margin-top: 6px; font-size: .78rem; opacity: .72; }
 
     /* ===== LAYOUT ===== */
     .app {
@@ -113,9 +110,19 @@
       align-items: center;
       gap: 10px;
     }
-    .card-header i { color: var(--blue-bright); font-size: 1rem; }
+    .step-number {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--blue-light);
+      color: var(--blue-bright);
+      font-size: .72rem;
+      font-weight: 800;
+    }
     .card-header h2 {
-      font-family: 'Verdana', sans-serif;
+      font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
     }
@@ -139,7 +146,7 @@
       padding: 10px 14px;
       border: 1.5px solid var(--border);
       border-radius: 8px;
-      font-family: 'DM Sans', sans-serif;
+      font-family: inherit;
       font-size: 0.9rem;
       color: var(--text-dark);
       background: white;
@@ -194,15 +201,18 @@
       font-weight: 700;
     }
 
-    .type-card i { font-size: 1.4rem; color: var(--blue-bright); margin-bottom: 6px; display: block; }
-    .type-card .tc-name { font-family: 'Verdana', sans-serif; font-size: 0.85rem; font-weight: 700; }
+    .type-card { width: 100%; background: white; color: inherit; font: inherit; }
+    .type-card:focus-visible, .extra-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .type-card .tc-icon { color: var(--blue-bright); font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .type-card .tc-name { font-family: inherit; font-size: 0.85rem; font-weight: 700; }
     .type-card .tc-price { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .type-card .tc-icon, .type-card .tc-name, .type-card .tc-price { display: block; }
 
     /* ===== EXTRAS SECTION ===== */
     .extras-section { margin-top: 1rem; }
 
     .extras-title {
-      font-family: 'Verdana', sans-serif;
+      font-family: inherit;
       font-size: 0.9rem;
       font-weight: 700;
       margin-bottom: 0.75rem;
@@ -216,6 +226,7 @@
     }
 
     .extra-item {
+      width: 100%;
       border: 1.5px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
@@ -225,6 +236,10 @@
       align-items: flex-start;
       gap: 8px;
       position: relative;
+      background: white;
+      color: inherit;
+      font: inherit;
+      text-align: left;
     }
 
     .extra-item:hover { border-color: var(--blue-bright); }
@@ -233,8 +248,6 @@
       border-color: var(--blue-bright);
       background: var(--blue-light);
     }
-
-    .extra-item input[type="checkbox"] { display: none; }
 
     .extra-check {
       width: 16px;
@@ -265,9 +278,11 @@
       display: block;
     }
 
-    .extra-content { flex: 1; min-width: 0; }
+    .extra-content { display: block; flex: 1; min-width: 0; }
+    .extra-name, .extra-price, .extra-desc { display: block; }
     .extra-name { font-size: 0.82rem; font-weight: 600; line-height: 1.3; }
     .extra-price { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-top: 1px; }
+    .extra-desc { color: var(--text-muted); font-size: .72rem; margin-top: 2px; }
 
     /* ===== STICKY SIDEBAR ===== */
     .sidebar { position: sticky; top: 1.5rem; }
@@ -283,7 +298,7 @@
     .summary-total .label { font-size: 0.78rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
 
     .total-value {
-      font-family: 'Verdana', sans-serif;
+      font-family: inherit;
       font-size: 2.2rem;
       font-weight: 800;
       letter-spacing: -1px;
@@ -309,7 +324,6 @@
       gap: 5px;
     }
 
-    .meta-pill i { font-size: 0.7rem; }
 
     .summary-items { padding: 1.25rem 1.5rem; border-bottom: 1.5px solid var(--border); }
 
@@ -331,7 +345,7 @@
     .timeline-section { padding: 1.25rem 1.5rem; }
 
     .timeline-title {
-      font-family: 'Verdana', sans-serif;
+      font-family: inherit;
       font-size: 0.9rem;
       font-weight: 700;
       margin-bottom: 1rem;
@@ -341,7 +355,6 @@
       color: var(--text-dark);
     }
 
-    .timeline-title i { color: var(--blue-bright); }
 
     .timeline {
       position: relative;
@@ -416,7 +429,7 @@
       width: 100%;
       background: #25D366;
       color: white;
-      font-family: 'Verdana', sans-serif;
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.92rem;
       padding: 13px;
@@ -432,13 +445,25 @@
 
     .btn-wa:hover { background: #1ebe5b; transform: translateY(-1px); }
 
-    .btn-wa i { font-size: 1.1rem; }
 
     .cta-note {
       text-align: center;
       font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 8px;
+    }
+    .back-home {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      z-index: 20;
+      padding: .6rem 1rem;
+      border-radius: 99px;
+      background: var(--blue-deep);
+      color: white;
+      font-size: .82rem;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(15,43,110,.25);
     }
 
     /* ===== FEATURE PREVIEW ===== */
@@ -513,24 +538,24 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .counter-anim { transition: all 0.3s ease; }
   </style>
 </head>
 <body>
 
   <!-- HEADER -->
   <header class="header">
-    <a href="index.html" class="logo">
-      <i class="fas fa-code"></i>
+    <a href="index.html" class="logo" aria-label="Voltar ao site Pontopixel">
+      <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
       <span>Pontopixel</span>
     </a>
-    <div class="header-tag"><i class="fas fa-calculator" style="margin-right:5px"></i>Simulador de Orçamento</div>
+    <div class="header-tag">Orçamento de site</div>
   </header>
 
   <!-- HERO -->
   <div class="hero-bar">
-    <h1>Simule seu <em>orçamento</em> agora</h1>
-    <p>Escolha o tipo de site, selecione os recursos e veja o preço e prazo em tempo real.</p>
+    <h1>Vamos estimar seu <em>projeto</em></h1>
+    <p>Escolha o tipo de site, ajuste páginas e recursos; o valor e o prazo atualizam na hora.</p>
+    <p class="estimate-note">Estimativa inicial. O orçamento final é confirmado após alinharmos o escopo.</p>
   </div>
 
   <!-- APP -->
@@ -542,7 +567,7 @@
       <!-- TIPO DE SITE -->
       <div class="card" style="margin-bottom:1.25rem;">
         <div class="card-header">
-          <i class="fas fa-globe"></i>
+          <span class="step-number" aria-hidden="true">01</span>
           <h2>Tipo de Site</h2>
         </div>
         <div class="card-body">
@@ -555,16 +580,16 @@
       <!-- PÁGINAS + DESIGN -->
       <div class="card" style="margin-bottom:1.25rem;">
         <div class="card-header">
-          <i class="fas fa-sliders-h"></i>
+          <span class="step-number" aria-hidden="true">02</span>
           <h2>Configurações Gerais</h2>
         </div>
         <div class="card-body">
           <div class="field">
-            <label>Páginas extras <span style="font-weight:400;text-transform:none;letter-spacing:0">(além das incluídas)</span></label>
+            <label for="paginasInput">Páginas extras <span style="font-weight:400;text-transform:none;letter-spacing:0">(além das incluídas)</span></label>
             <input type="number" id="paginasInput" min="0" max="30" value="0" />
           </div>
           <div class="field">
-            <label>Nível de design</label>
+            <label for="designLevel">Nível de design</label>
             <select id="designLevel">
               <option value="basico">Básico – template ajustado</option>
               <option value="personalizado" selected>Personalizado – identidade visual</option>
@@ -572,7 +597,7 @@
             </select>
           </div>
           <div class="field">
-            <label>Prazo desejado</label>
+            <label for="prazoSelect">Prazo desejado</label>
             <select id="prazoSelect">
               <option value="normal" selected>Normal (prazo padrão)</option>
               <option value="urgente">Urgente (+40%)</option>
@@ -585,7 +610,7 @@
       <!-- EXTRAS DINÂMICOS -->
       <div class="card" id="extrasCard">
         <div class="card-header">
-          <i class="fas fa-puzzle-piece"></i>
+          <span class="step-number" aria-hidden="true">03</span>
           <h2 id="extrasTitle">Recursos Adicionais</h2>
         </div>
         <div class="card-body">
@@ -598,11 +623,11 @@
       <!-- PREVIEW DO QUE ESTÁ INCLUSO -->
       <div class="card preview-section" style="margin-top:1.25rem;">
         <div class="card-header">
-          <i class="fas fa-gift"></i>
+          <span class="step-number" aria-hidden="true">04</span>
           <h2>O que já está incluso</h2>
         </div>
         <div class="card-body">
-          <div class="preview-badge"><i class="fas fa-check"></i> Sempre incluído</div>
+          <div class="preview-badge">✓ Sempre incluído</div>
           <div class="features-grid" id="includedFeatures">
             <!-- dinâmico via JS -->
           </div>
@@ -622,8 +647,8 @@
             <span class="currency">R$&nbsp;</span><span id="totalVal">0</span>
           </div>
           <div class="total-meta">
-            <div class="meta-pill"><i class="fas fa-clock"></i> <span id="prazoVal">–</span></div>
-            <div class="meta-pill"><i class="fas fa-layer-group"></i> <span id="pagesVal">–</span></div>
+            <div class="meta-pill">Prazo: <span id="prazoVal">–</span></div>
+            <div class="meta-pill">Páginas: <span id="pagesVal">–</span></div>
           </div>
         </div>
 
@@ -634,7 +659,7 @@
 
         <!-- TIMELINE -->
         <div class="timeline-section">
-          <div class="timeline-title"><i class="fas fa-stream"></i> Linha do Tempo</div>
+          <div class="timeline-title">Etapas previstas</div>
           <div class="timeline" id="timelineEl">
             <!-- dinâmico via JS -->
           </div>
@@ -643,9 +668,9 @@
         <!-- CTA -->
         <div class="cta-section">
           <button class="btn-wa" id="ctaBtn">
-            <i class="fab fa-whatsapp"></i> Solicitar orçamento
+            Enviar estimativa pelo WhatsApp
           </button>
-          <p class="cta-note">Resposta em até 1h útil · Sem compromisso</p>
+          <p class="cta-note">Estimativa inicial · Sem compromisso</p>
         </div>
 
       </div>
@@ -659,18 +684,17 @@
   const catalog = {
     institucional: {
       name: 'Institucional',
-      icon: 'fas fa-building',
       preco: 1600,
       prazo: 45,       // dias úteis
       paginas: 4,      // incluso
       descricao: 'Presença profissional da sua empresa',
       included: [
-        { icon: 'fas fa-home',        name: 'Home',             desc: 'Página principal completa' },
-        { icon: 'fas fa-info-circle', name: 'Sobre',            desc: 'História e valores' },
-        { icon: 'fas fa-briefcase',   name: 'Serviços',         desc: 'Vitrine de serviços' },
-        { icon: 'fas fa-envelope',    name: 'Contato',          desc: 'Formulário + mapa' },
-        { icon: 'fas fa-mobile-alt',  name: 'Responsivo',       desc: 'Funciona em qualquer tela' },
-        { icon: 'fas fa-shield-alt',  name: 'SSL incluso',      desc: 'Site seguro (HTTPS)' },
+        { name: 'Home',             desc: 'Página principal completa' },
+        { name: 'Sobre',            desc: 'História e valores' },
+        { name: 'Serviços',         desc: 'Vitrine de serviços' },
+        { name: 'Contato',          desc: 'Formulário + mapa' },
+        { name: 'Responsivo',       desc: 'Funciona em qualquer tela' },
+        { name: 'SSL incluso',      desc: 'Site seguro (HTTPS)' },
       ],
       extras: [
         { id: 'seo',       name: 'SEO Básico',          desc: 'Meta tags, sitemap, robots.txt', preco: 300,  dias: 1 },
@@ -686,18 +710,17 @@
 
     landing: {
       name: 'Landing Page',
-      icon: 'fas fa-bullseye',
       preco: 1000,
       prazo: 27,
       paginas: 1,
       descricao: 'Página única de alta conversão',
       included: [
-        { icon: 'fas fa-rocket',      name: 'Hero section',     desc: 'Destaque e chamada principal' },
-        { icon: 'fas fa-list-check',  name: 'Benefícios',       desc: 'Seção de diferenciais' },
-        { icon: 'fas fa-star',        name: 'Depoimentos',      desc: 'Prova social' },
-        { icon: 'fas fa-envelope',    name: 'Formulário CTA',   desc: 'Captura de leads' },
-        { icon: 'fas fa-mobile-alt',  name: 'Responsivo',       desc: 'Funciona em qualquer tela' },
-        { icon: 'fas fa-bolt',        name: 'Carregamento rápido', desc: 'Otimizado para conversão' },
+        { name: 'Hero section',     desc: 'Destaque e chamada principal' },
+        { name: 'Benefícios',       desc: 'Seção de diferenciais' },
+        { name: 'Depoimentos',      desc: 'Prova social' },
+        { name: 'Formulário CTA',   desc: 'Captura de leads' },
+        { name: 'Responsivo',       desc: 'Funciona em qualquer tela' },
+        { name: 'Carregamento rápido', desc: 'Otimizado para conversão' },
       ],
       extras: [
         { id: 'seo',        name: 'SEO Básico',          desc: 'Meta tags e otimização on-page', preco: 200,  dias: 1 },
@@ -713,18 +736,17 @@
 
     ecommerce: {
       name: 'Loja Virtual',
-      icon: 'fas fa-store',
       preco: 3500,
       prazo: 95,
       paginas: 6,
       descricao: 'Loja online completa e pronta para vender',
       included: [
-        { icon: 'fas fa-home',            name: 'Home + Vitrine',   desc: 'Destaque de produtos' },
-        { icon: 'fas fa-tags',            name: 'Catálogo',         desc: 'Listagem com filtros' },
-        { icon: 'fas fa-box-open',        name: 'Página de produto',desc: 'Detalhes, fotos e botão' },
-        { icon: 'fas fa-shopping-cart',   name: 'Carrinho',         desc: 'Carrinho e checkout' },
-        { icon: 'fas fa-credit-card',     name: 'Pagamentos',       desc: 'Cartão, PIX, boleto' },
-        { icon: 'fas fa-user',            name: 'Área do cliente',  desc: 'Login, pedidos, perfil' },
+        { name: 'Home + Vitrine',   desc: 'Destaque de produtos' },
+        { name: 'Catálogo',         desc: 'Listagem com filtros' },
+        { name: 'Página de produto',desc: 'Detalhes, fotos e botão' },
+        { name: 'Carrinho',         desc: 'Carrinho e checkout' },
+        { name: 'Pagamentos',       desc: 'Cartão, PIX, boleto' },
+        { name: 'Área do cliente',  desc: 'Login, pedidos, perfil' },
       ],
       extras: [
         { id: 'seo',        name: 'SEO para produtos',   desc: 'Schema de produto, rich snippets', preco: 500,  dias: 3 },
@@ -740,18 +762,17 @@
 
     casamento: {
       name: 'Site de Casamento',
-      icon: 'fas fa-heart',
       preco: 1400,
       prazo: 36,
       paginas: 3,
       descricao: 'Site romântico para o grande dia',
       included: [
-        { icon: 'fas fa-heart',         name: 'Página principal',   desc: 'Contagem regressiva e casal' },
-        { icon: 'fas fa-map-marker-alt',name: 'Cerimônia/Festa',    desc: 'Local, data e horário' },
-        { icon: 'fas fa-images',        name: 'Galeria de fotos',   desc: 'Álbum do casal' },
-        { icon: 'fas fa-envelope',      name: 'Confirmação de presença', desc: 'RSVP online' },
-        { icon: 'fas fa-music',         name: 'Playlist',           desc: 'Sugestão de músicas' },
-        { icon: 'fas fa-mobile-alt',    name: 'Responsivo',         desc: 'Perfeito no celular' },
+        { name: 'Página principal',   desc: 'Contagem regressiva e casal' },
+        { name: 'Cerimônia/Festa',    desc: 'Local, data e horário' },
+        { name: 'Galeria de fotos',   desc: 'Álbum do casal' },
+        { name: 'Confirmação de presença', desc: 'RSVP online' },
+        { name: 'Playlist',           desc: 'Sugestão de músicas' },
+        { name: 'Responsivo',         desc: 'Perfeito no celular' },
       ],
       extras: [
         { id: 'mesa',       name: 'Lista de presentes',  desc: 'Mesa de presentes virtual integrada', preco: 300,  dias: 2 },
@@ -767,18 +788,17 @@
 
     portfolio: {
       name: 'Portfólio',
-      icon: 'fas fa-paint-brush',
       preco: 1300,
       prazo: 32,
       paginas: 3,
       descricao: 'Mostre seu trabalho com elegância',
       included: [
-        { icon: 'fas fa-user-circle',   name: 'Apresentação',     desc: 'Sobre você e habilidades' },
-        { icon: 'fas fa-th',            name: 'Galeria/Projetos', desc: 'Vitrine de trabalhos' },
-        { icon: 'fas fa-envelope',      name: 'Contato',          desc: 'Formulário e redes sociais' },
-        { icon: 'fas fa-mobile-alt',    name: 'Responsivo',       desc: 'Perfeito no celular' },
-        { icon: 'fas fa-bolt',          name: 'Performance',      desc: 'Carregamento rápido' },
-        { icon: 'fas fa-shield-alt',    name: 'SSL incluso',      desc: 'Site seguro (HTTPS)' },
+        { name: 'Apresentação',     desc: 'Sobre você e habilidades' },
+        { name: 'Galeria/Projetos', desc: 'Vitrine de trabalhos' },
+        { name: 'Contato',          desc: 'Formulário e redes sociais' },
+        { name: 'Responsivo',       desc: 'Perfeito no celular' },
+        { name: 'Performance',      desc: 'Carregamento rápido' },
+        { name: 'SSL incluso',      desc: 'Site seguro (HTTPS)' },
       ],
       extras: [
         { id: 'seo',        name: 'SEO Básico',           desc: 'Meta tags, Google Search Console', preco: 200,  dias: 1 },
@@ -794,18 +814,17 @@
 
     clinica: {
       name: 'Clínica/Saúde',
-      icon: 'fas fa-stethoscope',
       preco: 2000,
       prazo: 63,
       paginas: 5,
       descricao: 'Profissional para área da saúde',
       included: [
-        { icon: 'fas fa-home',          name: 'Home',             desc: 'Página principal' },
-        { icon: 'fas fa-user-md',       name: 'Equipe',           desc: 'Perfil dos profissionais' },
-        { icon: 'fas fa-heartbeat',     name: 'Especialidades',   desc: 'Serviços e tratamentos' },
-        { icon: 'fas fa-map-marker',    name: 'Localização',      desc: 'Endereço e mapa' },
-        { icon: 'fas fa-phone',         name: 'Contato',          desc: 'Formulário e telefone' },
-        { icon: 'fas fa-shield-alt',    name: 'SSL incluso',      desc: 'Site seguro (HTTPS)' },
+        { name: 'Home',             desc: 'Página principal' },
+        { name: 'Equipe',           desc: 'Perfil dos profissionais' },
+        { name: 'Especialidades',   desc: 'Serviços e tratamentos' },
+        { name: 'Localização',      desc: 'Endereço e mapa' },
+        { name: 'Contato',          desc: 'Formulário e telefone' },
+        { name: 'SSL incluso',      desc: 'Site seguro (HTTPS)' },
       ],
       extras: [
         { id: 'agenda',     name: 'Agendamento online',  desc: 'Formulário de marcação de consulta', preco: 500,  dias: 3 },
@@ -833,16 +852,17 @@
   function renderTypeGrid() {
     const grid = document.getElementById('typeGrid');
     grid.innerHTML = '';
-    Object.entries(catalog).forEach(([key, cat]) => {
-      const div = document.createElement('div');
-      div.className = 'type-card' + (state.tipo === key ? ' active' : '');
-      div.dataset.tipo = key;
-      div.innerHTML = `
-        <i class="${cat.icon}"></i>
-        <div class="tc-name">${cat.name}</div>
-        <div class="tc-price">a partir de R$ ${cat.preco.toLocaleString('pt-BR')}</div>
+    Object.entries(catalog).forEach(([key, cat], index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'type-card' + (state.tipo === key ? ' active' : '');
+      button.setAttribute('aria-pressed', state.tipo === key);
+      button.innerHTML = `
+        <span class="tc-icon" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <span class="tc-name">${cat.name}</span>
+        <span class="tc-price">a partir de R$ ${cat.preco.toLocaleString('pt-BR')}</span>
       `;
-      div.addEventListener('click', () => {
+      button.addEventListener('click', () => {
         state.tipo = key;
         state.extras.clear();
         renderTypeGrid();
@@ -850,7 +870,7 @@
         renderIncluded();
         calcular();
       });
-      grid.appendChild(div);
+      grid.appendChild(button);
     });
   }
 
@@ -864,23 +884,27 @@
 
     cat.extras.forEach(extra => {
       const isActive = state.extras.has(extra.id);
-      const div = document.createElement('div');
-      div.className = 'extra-item' + (isActive ? ' active' : '');
-      div.innerHTML = `
-        <div class="extra-check"></div>
-        <div class="extra-content">
-          <div class="extra-name">${extra.name}</div>
-          <div class="extra-price">+R$ ${extra.preco.toLocaleString('pt-BR')}</div>
-          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">${extra.desc}</div>
-        </div>
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'extra-item' + (isActive ? ' active' : '');
+      button.setAttribute('aria-pressed', isActive);
+      button.innerHTML = `
+        <span class="extra-check" aria-hidden="true"></span>
+        <span class="extra-content">
+          <span class="extra-name">${extra.name}</span>
+          <span class="extra-price">+R$ ${extra.preco.toLocaleString('pt-BR')}</span>
+          <span class="extra-desc">${extra.desc}</span>
+        </span>
       `;
-      div.addEventListener('click', () => {
+      button.addEventListener('click', () => {
         if (state.extras.has(extra.id)) state.extras.delete(extra.id);
         else state.extras.add(extra.id);
-        div.classList.toggle('active');
+        const active = state.extras.has(extra.id);
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active);
         calcular();
       });
-      grid.appendChild(div);
+      grid.appendChild(button);
     });
   }
 
@@ -896,7 +920,7 @@
       const div = document.createElement('div');
       div.className = 'feature-item';
       div.innerHTML = `
-        <div class="fi-icon"><i class="${f.icon}"></i></div>
+        <div class="fi-icon" aria-hidden="true">✓</div>
         <div class="fi-name">${f.name}</div>
         <div class="fi-desc">${f.desc}</div>
       `;
@@ -980,25 +1004,23 @@
     const el = document.getElementById('timelineEl');
 
     // Fases padrão por tipo
-    const fases = getTimeline(cat.name, diasBase, extrasRows, diasExtras, totalDias);
-    let accumulated = 0;
+    const fases = getTimeline(cat.name, diasBase, extrasRows, diasExtras);
 
     el.innerHTML = fases.map((fase, i) => {
-      accumulated += fase.dias;
       const pct = Math.min(100, Math.round((fase.dias / totalDias) * 100));
       const dotClass = i === 0 ? 'done' : i === fases.length - 1 ? 'accent' : '';
       return `
         <div class="tl-item">
           <div class="tl-dot ${dotClass}"></div>
           <div class="tl-name">${fase.nome}</div>
-          <div class="tl-days">${fase.dias} dia${fase.dias !== 1 ? 's' : ''} útil${fase.dias !== 1 ? 'eis' : ''}</div>
+          <div class="tl-days">${fase.dias} ${fase.dias === 1 ? 'dia útil' : 'dias úteis'}</div>
           <div class="tl-bar-wrap"><div class="tl-bar" style="width:${pct}%"></div></div>
         </div>
       `;
     }).join('');
   }
 
-  function getTimeline(tipo, diasBase, extrasRows, diasExtras, totalDias) {
+  function getTimeline(tipo, diasBase, extrasRows, diasExtras) {
     // Fases base por tipo
     const baseFases = {
       'Institucional':        [
@@ -1025,7 +1047,7 @@
       ],
       'Site de Casamento':    [
         { nome: 'Briefing do casal', dias: 1 },
-        { nome: 'Dsign temático', dias: Math.ceil(diasBase * 0.4) },
+        { nome: 'Design temático', dias: Math.ceil(diasBase * 0.4) },
         { nome: 'Desenvolvimento', dias: Math.ceil(diasBase * 0.3) },
         { nome: 'Inserção de fotos & dados', dias: Math.ceil(diasBase * 0.15) },
         { nome: 'Revisão & envio ao casal', dias: 1 },
@@ -1050,7 +1072,7 @@
     // Adiciona fase de extras se houver
     if (diasExtras > 0 && extrasRows.length > 0) {
       const nomes = extrasRows.slice(0,2).map(e => e.name).join(', ');
-      fases = [...fases, { nome: `⚙️ Integrações (${nomes}${extrasRows.length > 2 ? '...' : ''})`, dias: diasExtras }];
+      fases = [...fases, { nome: `Integrações (${nomes}${extrasRows.length > 2 ? '...' : ''})`, dias: diasExtras }];
     }
 
     return fases;
@@ -1062,7 +1084,7 @@
     const extrasTexto = extrasRows.length > 0
       ? `\nExtras: ${extrasRows.map(e => e.name).join(', ')}`
       : '';
-    const msg = `Olá! Simulei um orçamento pelo site da Pontopixel:\n\n🌐 Tipo: *${cat.name}*${extrasTexto}\n💰 Estimativa: *R$ ${total.toLocaleString('pt-BR')}*\n⏱️ Prazo: *${dias} dias úteis*\n\nGostaria de mais informações!`;
+    const msg = `Olá! Simulei uma estimativa pelo site da Pontopixel:\n\nTipo de site: *${cat.name}*${extrasTexto}\nEstimativa: *R$ ${total.toLocaleString('pt-BR')}*\nPrazo previsto: *${dias} dias úteis*\n\nGostaria de conversar sobre o escopo.`;
     btn.onclick = () => {
       window.open(`https://wa.me/5519971122221?text=${encodeURIComponent(msg)}`, '_blank');
     };
@@ -1080,6 +1102,6 @@
   calcular();
   </script>
 
-    <a href="index.html" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#0f2b6e;color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)"><i class="fas fa-arrow-left"></i> Voltar ao Pontopixel</a>
+    <a href="index.html" class="back-home">← Voltar ao Pontopixel</a>
 </body>
 </html>
