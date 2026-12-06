@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Horizonte — modelo de site para saúde</title>
+  <style>
+    :root { color-scheme:light; --ink:#183b3a; --muted:#607574; --paper:#f0f6f3; --white:#fff; --teal:#176b68; --mint:#d6ebe1; --coral:#df967a; --line:#d8e6df; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:inherit; }
+    .wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
+    .demo { padding:8px 16px; background:#e2eee8; color:#4e7068; text-align:center; font-size:.75rem; }
+    header { display:flex; align-items:center; justify-content:space-between; min-height:76px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:1.05rem; font-weight:800; text-decoration:none; }
+    .brand-mark { display:grid; width:34px; height:34px; place-items:center; border-radius:50% 50% 50% 4px; background:var(--teal); color:white; }
+    .back { color:var(--muted); font-size:.85rem; text-decoration:none; }
+    .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:45px; align-items:center; padding:70px 0 84px; }
+    .eyebrow { color:var(--teal); font-size:.73rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
+    h1 { margin:12px 0 17px; font-size:clamp(2.5rem,5vw,4.4rem); line-height:1.04; letter-spacing:-2.5px; }
+    .hero p { max-width:540px; color:var(--muted); font-size:1.05rem; }
+    .button { display:inline-flex; margin-top:16px; padding:13px 20px; border-radius:8px; background:var(--teal); color:white; font-weight:700; text-decoration:none; }
+    .portrait { position:relative; min-height:350px; display:grid; place-items:center; overflow:hidden; border-radius:180px 180px 18px 18px; background:var(--mint); }
+    .portrait::before { content:""; position:absolute; top:42px; right:35px; width:105px; height:105px; border-radius:50%; background:#f0c797; }
+    .portrait-card { z-index:1; width:62%; padding:24px; border-radius:14px; background:white; box-shadow:0 20px 50px #173a3326; }
+    .portrait-card span { display:block; color:var(--teal); font-size:.68rem; font-weight:800; letter-spacing:1px; }
+    .portrait-card strong { display:block; margin:9px 0; font-size:1.2rem; }
+    .portrait-card p { margin:0; color:var(--muted); font-size:.8rem; }
+    section { padding:70px 0; background:var(--white); }
+    .heading { max-width:680px; margin-bottom:28px; }
+    h2 { margin:8px 0 12px; font-size:clamp(1.9rem,4vw,3rem); line-height:1.1; letter-spacing:-1.3px; }
+    .heading p { color:var(--muted); }
+    .specialties { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .specialty { padding:22px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+    .specialty b { display:grid; width:34px; height:34px; place-items:center; border-radius:10px; background:var(--mint); color:var(--teal); }
+    .specialty h3 { margin:16px 0 6px; font-size:1rem; }
+    .specialty p { margin:0; color:var(--muted); font-size:.88rem; }
+    .team { display:grid; grid-template-columns:.8fr 1.2fr; gap:44px; align-items:center; }
+    .team-note { padding:28px; border-left:3px solid var(--coral); background:var(--paper); color:var(--muted); }
+    .contact { padding:70px 0; text-align:center; }
+    .contact p { max-width:570px; margin:0 auto; color:var(--muted); }
+    footer { padding:25px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.82rem; }
+    @media (max-width:700px) {
+      .hero,.team { grid-template-columns:1fr; gap:28px; }
+      .hero { padding:50px 0 60px; }
+      .portrait { min-height:280px; }
+      .specialties { grid-template-columns:1fr; }
+      h1 { letter-spacing:-1.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo">MODELO DEMONSTRATIVO · clínica e conteúdo fictícios</div>
+  <header class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark">H</span> Clínica Horizonte</a>
+    <a class="back" href="index.html#portfolio">← Voltar ao portfólio</a>
+  </header>
+  <main>
+    <div class="wrap hero" id="inicio">
+      <div>
+        <span class="eyebrow">Informação clara, atendimento próximo</span>
+        <h1>Cuidado que começa com uma boa conversa.</h1>
+        <p>Um modelo de site para apresentar especialidades, equipe e orientações de atendimento sem sobrecarregar quem está buscando informação.</p>
+        <a class="button" href="#especialidades">Conheça a clínica</a>
+      </div>
+      <div class="portrait" role="img" aria-label="Ilustração de um cartão informativo da Clínica Horizonte">
+        <div class="portrait-card"><span>CLÍNICA HORIZONTE</span><strong>Um espaço para cuidar de você.</strong><p>Especialidades · equipe · atendimento</p></div>
+      </div>
+    </div>
+    <section id="especialidades">
+      <div class="wrap">
+        <div class="heading"><span class="eyebrow">Informação organizada</span><h2>Encontre o cuidado que procura.</h2><p>As áreas abaixo são exemplos de conteúdo para uma clínica fictícia e podem ser substituídas pelas especialidades reais do projeto.</p></div>
+        <div class="specialties">
+          <article class="specialty"><b>01</b><h3>Clínica geral</h3><p>Apresentação do atendimento e informações para a primeira consulta.</p></article>
+          <article class="specialty"><b>02</b><h3>Nutrição</h3><p>Descrição da especialidade, profissionais e formatos de acompanhamento.</p></article>
+          <article class="specialty"><b>03</b><h3>Fisioterapia</h3><p>Conteúdo claro sobre serviços, horários e como entrar em contato.</p></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap team">
+        <div><span class="eyebrow">Conheça a equipe</span><h2>Quem atende também faz parte da experiência.</h2></div>
+        <div class="team-note">O projeto real pode incluir perfis, registros profissionais verificados pelo cliente, horários e orientações de acesso. Este modelo não substitui aconselhamento médico.</div>
+      </div>
+    </section>
+    <div class="contact" id="contato">
+      <div class="wrap"><span class="eyebrow">Demonstração de site para saúde</span><h2>Um espaço digital acolhedor e fácil de usar.</h2><p>Este exemplo é visual. Em um projeto real, os canais de agendamento e as informações clínicas são definidos e validados pela equipe responsável.</p><a class="button" href="index.html#contact">Solicitar um site parecido</a></div>
+    </div>
+  </main>
+  <footer><div class="wrap"><a href="index.html#portfolio">Voltar aos modelos da Pontopixel</a></div></footer>
+</body>
+</html>

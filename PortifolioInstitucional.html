@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vértice Contabilidade — modelo institucional</title>
+  <style>
+    :root { color-scheme: light; --ink:#1d302b; --muted:#6d7b74; --paper:#f5f4ed; --white:#fffefa; --green:#29483b; --lime:#c8d58d; --line:#dfe3d8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:inherit; }
+    .wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
+    .demo { padding:8px 16px; background:#ececdf; color:#5f6758; text-align:center; font-size:.75rem; }
+    header { display:flex; align-items:center; justify-content:space-between; min-height:76px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:1.15rem; font-weight:800; letter-spacing:-.4px; text-decoration:none; }
+    .brand-mark { display:grid; width:36px; height:36px; place-items:center; border-radius:12px 12px 12px 3px; background:var(--green); color:var(--lime); }
+    .back { color:var(--muted); font-size:.85rem; text-decoration:none; }
+    .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:48px; padding:76px 0 90px; }
+    .eyebrow { color:#718252; font-size:.73rem; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; }
+    h1 { max-width:650px; margin:14px 0 18px; font-size:clamp(2.5rem,5vw,4.5rem); line-height:1.03; letter-spacing:-3px; }
+    .hero p { max-width:530px; color:var(--muted); font-size:1.08rem; }
+    .button { display:inline-flex; margin-top:16px; padding:13px 20px; border-radius:7px; background:var(--green); color:white; font-weight:700; text-decoration:none; }
+    .visual { min-height:370px; display:grid; place-items:center; overflow:hidden; border-radius:46% 46% 10px 10px; background:linear-gradient(145deg,#d9dfc2,#9eae89); }
+    .ledger { width:min(78%,330px); padding:25px; border-radius:14px; background:var(--white); box-shadow:0 24px 60px #253c2b2b; transform:rotate(3deg); }
+    .ledger small { color:#7f8968; font-size:.65rem; font-weight:800; letter-spacing:1px; }
+    .ledger h2 { margin:12px 0 20px; font-size:1.25rem; }
+    .ledger-row { display:flex; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    .ledger-row strong { color:var(--ink); }
+    section { padding:72px 0; }
+    .services { background:var(--white); }
+    .section-heading { max-width:660px; margin-bottom:30px; }
+    h2 { margin:8px 0 12px; font-size:clamp(1.8rem,3vw,2.7rem); line-height:1.12; letter-spacing:-1.3px; }
+    .section-heading p, .service p, .steps p { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .service { padding:23px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+    .service b { color:#82925b; font-size:.75rem; }
+    .service h3 { margin:16px 0 7px; font-size:1.08rem; }
+    .service p { margin:0; font-size:.9rem; }
+    .steps { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; }
+    .steps ol { margin:0; padding:0; list-style:none; counter-reset:step; }
+    .steps li { padding:15px 0; border-bottom:1px solid var(--line); counter-increment:step; }
+    .steps li::before { content:"0" counter(step); margin-right:14px; color:#82925b; font-size:.75rem; font-weight:800; }
+    footer { padding:28px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.82rem; }
+    @media (max-width:700px) {
+      .hero,.steps { grid-template-columns:1fr; gap:28px; }
+      .hero { padding:52px 0 60px; }
+      .visual { min-height:290px; }
+      .grid { grid-template-columns:1fr; }
+      h1 { letter-spacing:-2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo">MODELO DEMONSTRATIVO · marca e conteúdo fictícios</div>
+  <header class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark">V</span> Vértice</a>
+    <a class="back" href="index.html#portfolio">← Voltar ao portfólio</a>
+  </header>
+  <main>
+    <div class="wrap hero" id="inicio">
+      <div>
+        <span class="eyebrow">Contabilidade para negócios em movimento</span>
+        <h1>Clareza para cuidar do seu próximo passo.</h1>
+        <p>Uma presença institucional que explica os serviços, aproxima a equipe e deixa o primeiro contato simples.</p>
+        <a class="button" href="#servicos">Conheça a Vértice</a>
+      </div>
+      <div class="visual" role="img" aria-label="Ilustração de um relatório financeiro sobre uma mesa">
+        <div class="ledger">
+          <small>VISÃO DO NEGÓCIO</small>
+          <h2>Organização que abre caminhos.</h2>
+          <div class="ledger-row"><span>Planejamento</span><strong>Em dia</strong></div>
+          <div class="ledger-row"><span>Rotina fiscal</span><strong>Organizada</strong></div>
+          <div class="ledger-row"><span>Próximo passo</span><strong>Com clareza</strong></div>
+        </div>
+      </div>
+    </div>
+    <section class="services" id="servicos">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Como podemos ajudar</span>
+          <h2>O essencial para a sua empresa funcionar bem.</h2>
+          <p>Conteúdo direto e organizado para que cada visitante encontre a informação de que precisa.</p>
+        </div>
+        <div class="grid">
+          <article class="service"><b>01 / FISCAL</b><h3>Rotina tributária</h3><p>Acompanhamento das obrigações e orientação adequada ao perfil do negócio.</p></article>
+          <article class="service"><b>02 / CONTÁBIL</b><h3>Contabilidade consultiva</h3><p>Informações financeiras apresentadas com contexto e linguagem simples.</p></article>
+          <article class="service"><b>03 / EMPRESARIAL</b><h3>Abertura de empresa</h3><p>Um caminho organizado para transformar uma ideia em uma operação formal.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap steps">
+      <div><span class="eyebrow">Atendimento próximo</span><h2>Um processo que começa ouvindo.</h2><p>O site institucional dá espaço para apresentar a equipe, explicar como funciona o trabalho e mostrar os próximos passos.</p></div>
+      <ol><li>Conversa inicial e entendimento do negócio</li><li>Organização das informações e documentos</li><li>Acompanhamento contínuo da empresa</li></ol>
+    </section>
+  </main>
+  <footer><div class="wrap">Demonstração de site institucional · <a href="index.html#contact">Solicite um projeto parecido</a></div></footer>
+</body>
+</html>
