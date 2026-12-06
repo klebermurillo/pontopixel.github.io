@@ -5,14 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Orçamento de site — Pontopixel</title>
 
+  <script>
+    const savedTheme = localStorage.getItem('pontopixel-theme');
+    document.documentElement.dataset.theme = savedTheme ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+
   <style>
     :root {
+      color-scheme: light;
       --blue-deep: #0f2b6e;
       --blue-mid:  #1a47b8;
       --blue-bright: #2563eb;
       --blue-light: #dbeafe;
       --accent: #f97316;
       --accent-light: #fff7ed;
+      --accent-border: #fed7aa;
       --green: #16a34a;
       --green-light: #dcfce7;
       --text-dark: #0f172a;
@@ -21,6 +29,23 @@
       --surface: #f8fafc;
       --white: #ffffff;
       --radius: 14px;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --blue-deep: #08152f;
+      --blue-mid: #1b3257;
+      --blue-bright: #8ab4ff;
+      --blue-light: #1e3351;
+      --accent-light: #422b16;
+      --accent-border: #75431f;
+      --green: #22c55e;
+      --green-light: #153c2c;
+      --text-dark: #f1f5f9;
+      --text-muted: #a7b3c5;
+      --border: #2b3a51;
+      --surface: #0b1220;
+      --white: #151f31;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,6 +86,20 @@
       border-radius: 20px;
       font-weight: 500;
     }
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      font: inherit;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { background: rgba(255,255,255,0.18); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* ===== HERO BAR ===== */
     .hero-bar {
@@ -96,7 +135,7 @@
 
     /* ===== CARD ===== */
     .card {
-      background: white;
+      background: var(--white);
       border-radius: var(--radius);
       border: 1.5px solid var(--border);
       overflow: hidden;
@@ -149,7 +188,7 @@
       font-family: inherit;
       font-size: 0.9rem;
       color: var(--text-dark);
-      background: white;
+      background: var(--white);
       outline: none;
       transition: border-color 0.2s;
       appearance: none;
@@ -201,7 +240,7 @@
       font-weight: 700;
     }
 
-    .type-card { width: 100%; background: white; color: inherit; font: inherit; }
+    .type-card { width: 100%; background: var(--white); color: inherit; font: inherit; }
     .type-card:focus-visible, .extra-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .type-card .tc-icon { color: var(--blue-bright); font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
     .type-card .tc-name { font-family: inherit; font-size: 0.85rem; font-weight: 700; }
@@ -236,7 +275,7 @@
       align-items: flex-start;
       gap: 8px;
       position: relative;
-      background: white;
+      background: var(--white);
       color: inherit;
       font: inherit;
       text-align: left;
@@ -260,7 +299,7 @@
       align-items: center;
       justify-content: center;
       transition: all 0.18s;
-      background: white;
+      background: var(--white);
     }
 
     .extra-item.active .extra-check {
@@ -333,7 +372,7 @@
       align-items: center;
       padding: 6px 0;
       font-size: 0.88rem;
-      border-bottom: 1px dashed #f0f0f0;
+      border-bottom: 1px dashed var(--border);
     }
 
     .summary-row:last-child { border-bottom: none; }
@@ -387,7 +426,7 @@
       height: 16px;
       border-radius: 50%;
       background: var(--blue-bright);
-      border: 3px solid white;
+      border: 3px solid var(--surface);
       box-shadow: 0 0 0 2px var(--blue-bright);
     }
 
@@ -475,7 +514,7 @@
       gap: 6px;
       background: var(--accent-light);
       color: var(--accent);
-      border: 1px solid #fed7aa;
+      border: 1px solid var(--accent-border);
       font-size: 0.75rem;
       font-weight: 600;
       padding: 4px 10px;
@@ -526,8 +565,14 @@
     }
 
     @media (max-width: 480px) {
+      .header { padding: 16px 1rem; }
+      .header-tag { font-size: .68rem; padding: 5px 8px; }
+      .theme-toggle { width: 36px; height: 36px; }
       .type-grid { grid-template-columns: 1fr; }
       .total-value { font-size: 1.8rem; }
+    }
+    @media (max-width: 360px) {
+      .header-tag { display: none; }
     }
 
     /* ===== ANIMATIONS ===== */
@@ -548,6 +593,7 @@
       <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
       <span>Pontopixel</span>
     </a>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema" aria-pressed="false" title="Ativar modo escuro">☾</button>
     <div class="header-tag">Orçamento de site</div>
   </header>
 
@@ -1094,6 +1140,21 @@
   document.getElementById('paginasInput').addEventListener('input', calcular);
   document.getElementById('designLevel').addEventListener('change', calcular);
   document.getElementById('prazoSelect').addEventListener('change', calcular);
+
+  const themeToggle = document.getElementById('themeToggle');
+  const updateThemeToggle = () => {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    themeToggle.textContent = isDark ? '☀' : '☾';
+    themeToggle.setAttribute('aria-pressed', isDark);
+    themeToggle.title = isDark ? 'Ativar modo claro' : 'Ativar modo escuro';
+  };
+  themeToggle.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('pontopixel-theme', theme);
+    updateThemeToggle();
+  });
+  updateThemeToggle();
 
   // INIT
   renderTypeGrid();
