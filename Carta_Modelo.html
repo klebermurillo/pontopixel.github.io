@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: linear-gradient(135deg, #1e2a38, #2f4f6f, #3f6c8c);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Envelope */
+#envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.envelope {
+  width: 300px;
+  height: 200px;
+  position: relative;
+  cursor: pointer;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.env-body {
+  width: 100%;
+  height: 100%;
+  background: #e8edf5;
+  border-radius: 6px;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 100px solid #d0dae6;
+  transform-origin: top;
+  transition: 0.8s;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+}
+
+.seal {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: #5b7c99;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.hint {
+  color: #cfd8e3;
+  font-size: 13px;
+}
+
+/* Letter */
+#letter {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10,20,30,0.7);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.5s;
+  padding: 15px;
+}
+
+#letter.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.letter-paper {
+  background: #fefaf5;
+  width: 100%;
+  max-width: 520px;
+  padding: 40px 24px;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: translateY(40px);
+  transition: 0.5s;
+}
+
+#letter.visible .letter-paper {
+  transform: translateY(0);
+}
+
+.letter-date {
+  text-align: right;
+  font-size: 12px;
+  color: #6b7c8f;
+  margin-bottom: 25px;
+}
+
+.letter-salutation {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 26px;
+  color: #5b7c99;
+  margin-bottom: 20px;
+}
+
+.letter-body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #2f3e4e;
+}
+
+.letter-body p {
+  margin-bottom: 16px;
+}
+
+.letter-body em {
+  color: #5b7c99;
+}
+
+.letter-closing {
+  margin-top: 30px;
+  text-align: right;
+  color: #6b7c8f;
+}
+
+.letter-signature {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 24px;
+  color: #5b7c99;
+}
+
+/* Close */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .letter-body {
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope-wrapper">
+  <div class="envelope" id="env">
+    <div class="env-body"></div>
+    <div class="env-flap"></div>
+    <div class="seal">💙</div>
+  </div>
+  <span class="hint"><b>Abra quando se sentir à vontade</b></span>
+</div>
+
+<div id="letter">
+  <div class="letter-paper">
+    <button class="close-btn" onclick="closeLetter()">✕</button>
+
+    <div class="letter-date"><em><i><b>[Iniciais - Data]</b></i></em></div>
+    <div class="letter-salutation">[Saudação]...</div>
+
+   <div class="letter-body">
+  <p>Eu sei que tem dias em que tudo parece meio perdido… como se o chão tivesse saído do lugar e você ainda estivesse tentando entender onde pisar.</p>
+
+  <p>E eu sei que, mesmo rodeada de gente, às vezes bate aquela sensação de estar sozinha… como se ninguém conseguisse realmente sentir o que você tá sentindo.</p>
+
+  <p>Mas eu queria que você lembrasse de uma coisa:<b><em> você não está sozinha.</em></b></p>
+
+  <p>Mesmo nos dias silenciosos, nos momentos em que parece que tudo ficou vazio… eu tô aqui.</p>
+
+  <p>Talvez eu não consiga tirar essa dor de você, talvez eu não tenha todas as respostas… mas eu posso ficar.</p>
+
+  <p>Ficar quando você precisar falar, ficar quando você não quiser dizer nada, ficar só pra te lembrar que ainda existe alguém que se importa de verdade com você.</p>
+
+  <p>E independente de qualquer coisa… mesmo que o tempo passe, mesmo que tudo mude… você sempre vai ter um pedaço do meu coração com você.</p>
+
+  <p>Se um dia tudo parecer escuro demais, lembra disso: <i>de alguma forma… eu vou estar ali</i></p>
+
+  <p><b><em>Você não está sozinha. Nunca esteve.</em></b></p>
+</div>
+
+    <div class="letter-closing">
+      <p>Com carinho e muito amor</p>
+      <div class="letter-signature">💙</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const env = document.getElementById('env');
+
+env.addEventListener('click', openEnvelope);
+env.addEventListener('touchstart', openEnvelope);
+
+function openEnvelope() {
+  env.classList.add('open');
+  setTimeout(() => {
+    document.getElementById('letter').classList.add('visible');
+  }, 600);
+}
+
+function closeLetter() {
+  document.getElementById('letter').classList.remove('visible');
+  setTimeout(() => {
+    env.classList.remove('open');
+  }, 500);
+}
+</script>
+
+</body>
+</html>
